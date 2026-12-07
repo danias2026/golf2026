@@ -1,12 +1,14 @@
 # Sponsorship Opportunities booklet
 
-8-page US Letter booklet in the green-felt design, built from `Golf_and_Games_Sponsorship_Levels_2026.xlsx`.
+12-page US Letter sponsorship package in the green-felt design, built from `Golf_and_Games_Sponsorship_Levels_2026.xlsx`.
 
-- `sponsorship-opportunities.pdf`: print/email PDF (vector text, fonts embedded, felt at 300 dpi). 8 pages, so it can be printed as a saddle-stitched booklet.
-- `pages/page-1.png` … `page-8.png`: page images (1632 × 2112) for email or social.
+- `sponsorship-opportunities.pdf`: print/email PDF (vector text, fonts embedded, felt at 300 dpi). 12 pages, so it can be printed as a saddle-stitched booklet.
+- `pages/page-1.png` … `page-12.png`: page images (1632 × 2112) for email or social.
 - `contact-sheet.png`: all pages at a glance.
 
-Pages: 1 cover · 2 Title and Shirt sponsors · 3–6 golf sponsorships, then mahjong sponsorships · 7 registration fees and how to reserve · 8 back cover with contacts and GMJF.
+Pages: 1 cover · 2 about + why sponsor · 3 at a glance, audience, impact, testimonials · 4 all sponsorships at a glance · 5 Title and Shirt · 6–9 golf, then mahjong · 10 registration · 11 sponsor commitment form · 12 let's partner (contacts) + GMJF.
+
+Gold dashed "To confirm" boxes mark facts still needed: audience numbers, what sponsorship supports, past tournaments, testimonials, payment details. Fill them in `src/build.js` (search for `tbc(`).
 
 ## Updating
 1. Edit the levels in `src/levels.json` (or re-extract from the spreadsheet).
