@@ -48,6 +48,42 @@ html,body{margin:0;background:#3A413A}
 .lead{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:19px;line-height:1.45;color:#B4BAB4;margin:14px 30px 26px}
 .contact{text-align:center;font-size:16px;line-height:1.65}
 .contact .lbl{font-weight:700;font-size:16px;margin-bottom:4px}
+
+.copy{position:absolute;left:72px;right:72px;font-size:14.5px;line-height:1.65}.copy p{margin:0 0 12px}
+.about .c1{top:140px}.about .aphoto{position:absolute;left:128px;width:560px;top:318px}
+.h2{position:absolute;left:0;right:0;top:664px;text-align:center;font-family:'Playfair Display',Georgia,serif;font-size:32px;color:#DEC000}
+.about .c2{top:712px}
+.why{list-style:none;padding:0;margin:6px 0 0}.why li{position:relative;padding-left:16px;margin:5px 0;font-size:13.5px;line-height:1.5}
+.why li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:#DEC000;transform:rotate(45deg)}
+.h3{font-family:'Playfair Display',Georgia,serif;font-size:24px;color:#DEC000;margin-bottom:8px}.h3.center{text-align:center}
+.stats{position:absolute;left:60px;right:60px;top:150px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{border:1px solid rgba(216,192,18,.7);padding:14px 8px 12px;text-align:center;background:rgba(40,46,40,.35)}
+.stat .n{font-family:'Playfair Display',Georgia,serif;font-size:54px;color:#DEC000;line-height:1}.stat .l{font:400 20px 'Bebas Neue',Impact,sans-serif;letter-spacing:.2em;text-indent:.2em;margin-top:4px}
+.stat .d{font-size:11px;color:#B4BAB4;margin-top:4px}
+.glance .two{position:absolute;left:60px;right:60px;top:330px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.glance > .h3.center{position:absolute;left:0;right:0;top:660px}
+.glance > .tbc{position:absolute;left:100px;right:100px;top:706px}
+.tbc{border:1.5px dashed #DEC000;background:rgba(222,192,0,.07);padding:10px 14px;margin:10px 0}
+.tbc-l{font:400 11px 'Bebas Neue',Impact,sans-serif;letter-spacing:.24em;color:#1F241F;background:#DEC000;display:inline-block;padding:1px 7px 0}
+.tbc-h{font-family:'Playfair Display',Georgia,serif;font-size:16px;color:#DEC000;margin-top:6px}.tbc-t{font-size:12px;line-height:1.5;color:#F4F3EE;margin-top:2px}
+.ov{position:absolute;left:60px;right:60px;top:146px;display:grid;grid-template-columns:1.15fr 1fr;gap:34px}
+.ov table{width:100%;border-collapse:collapse;border-top:1px solid #D8C012}
+.ov td{padding:6.5px 3px;border-bottom:1px solid rgba(244,243,238,.25);vertical-align:baseline}
+.ov .on{font-family:'Playfair Display',Georgia,serif;font-size:14px}.ov .oq{font:400 12px 'Bebas Neue',Impact,sans-serif;letter-spacing:.1em;color:#B4BAB4;white-space:nowrap;text-align:right;padding-right:8px}
+.ov .op{font:400 19px 'Bebas Neue',Impact,sans-serif;color:#DEC000;text-align:right;white-space:nowrap}
+.ovnote{font-size:12px;color:#B4BAB4;margin-top:18px;line-height:1.5}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px 26px;margin:150px 60px 0}
+.page.form .fgrid:first-of-type{margin-top:150px}
+.fl{border-bottom:1px solid rgba(244,243,238,.6);height:40px;position:relative}.fl.wide{grid-column:1/-1}
+.fl span{position:absolute;left:0;bottom:-15px;font:400 11.5px 'Bebas Neue',Impact,sans-serif;letter-spacing:.16em;color:#B4BAB4}
+.cks{display:grid;grid-template-columns:1fr 1fr;gap:3px 30px;margin:0 60px}
+.ck{display:flex;align-items:center;gap:8px;font-size:11.6px;line-height:1.35}.ck .box{width:11px;height:11px;border:1.2px solid #DEC000;flex:none}
+.ck .cn{flex:1}.ck .cp{font:400 15px 'Bebas Neue',Impact,sans-serif;color:#DEC000}
+.ck.inline{display:inline-flex;margin-right:26px;font-size:13px}
+.pay{margin:22px 60px 0}
+.partner{position:absolute;left:96px;right:96px;top:700px;border-top:1px solid #D8C012;padding-top:18px}
+.pcols{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:center;font-size:14px;line-height:1.55}
+.pj{font:400 18px 'Bebas Neue',Impact,sans-serif;letter-spacing:.3em;text-indent:.3em;color:#DEC000}.pn2{font-family:'Playfair Display',Georgia,serif;font-size:20px}.pt{color:#B4BAB4;font-size:12.5px}
 /* cover */
 .cover .host{position:absolute;top:56px}.cover .host.l{left:56px;height:62px}.cover .host.r{right:56px;top:62px;height:50px}
 .cover .kicker,.back .kicker{position:absolute;left:0;right:0;top:150px;text-align:center;font:400 22px 'Bebas Neue',Impact,sans-serif;letter-spacing:.34em;text-indent:.34em}
@@ -76,8 +112,53 @@ html,body{margin:0;background:#3A413A}
   <div class="big">Sponsorship</div><div class="big2">Opportunities</div>
   <div class="datebar"><span class="gold">Friday &nbsp;|&nbsp; March 12, 2027</span> &nbsp;&nbsp;•&nbsp;&nbsp; Miami Beach Golf Club</div>
 </div>
+<div class="page about"><div class="run">Golf &amp; Games Classic &nbsp;•&nbsp; Sponsorship Opportunities</div>
+  <div class="foot"><span>Friday, March 12, 2027 &nbsp;•&nbsp; Miami Beach Golf Club</span><span class="pn"></span></div><div class="sec"><div class="sec-t">About the Classic</div></div>
+  <img class="aphoto" src="../assets/event-photo-faded.png" alt="">
+  <div class="copy c1">
+    <p>The <span class="nowrap">Golf&nbsp;&amp;&nbsp;Games&nbsp;Classic</span> is the Michael-Ann Russell JCC&rsquo;s annual golf tournament. This year, MARJCC and MBJCC (The Galbut Family Miami Beach JCC on the Simkins Family Campus) come together for <b>two JCCs, one tournament and one friendly rivalry</b>.</p>
+    <p>On Friday, March 12, 2027, Team MARJCC takes on Team MBJCC at the Miami Beach Golf Club. Golfers compete on the course: <i>may the best team win!</i> At the mahjong tables, <i>everyone plays together.</i></p>
+  </div>
+  <div class="h2">Why Sponsor?</div>
+  <div class="copy c2">
+    <p>Sponsoring the Classic puts your name in front of two JCC communities at once, on the course, at the mahjong tables and online.</p>
+    <ul class="why">
+      <li><b>Visibility on the day:</b> on-course signage, tee signs, banners and branded items golfers take home.</li>
+      <li><b>Visibility before and after:</b> your logo on the event banner and on both the MARJCC and MBJCC websites.</li>
+      <li><b>Hospitality:</b> many sponsorships include golf foursomes or mahjong tables for your guests.</li>
+      <li><b>Community:</b> stand with MARJCC and MBJCC as they build connections between their communities.</li>
+    </ul>
+  </div></div>
+<div class="page glance"><div class="run">Golf &amp; Games Classic &nbsp;•&nbsp; Sponsorship Opportunities</div>
+  <div class="foot"><span>Friday, March 12, 2027 &nbsp;•&nbsp; Miami Beach Golf Club</span><span class="pn"></span></div><div class="sec"><div class="sec-t">At a Glance</div></div>
+  <div class="stats">
+    <div class="stat"><div class="n">2</div><div class="l">JCCs</div><div class="d">MARJCC &amp; MBJCC</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">Tournament</div><div class="d">Team MARJCC vs. Team MBJCC</div></div>
+    <div class="stat"><div class="n">2</div><div class="l">Games</div><div class="d">Golf &nbsp;•&nbsp; Mahjong</div></div>
+    <div class="stat"><div class="n">24</div><div class="l">Sponsorships</div><div class="d">$500 to $15,000</div></div>
+  </div>
+  <div class="two">
+    <div><div class="h3">Audience</div>
+      <ul class="why"><li>Members, families and friends of MARJCC (North Miami Beach) and MBJCC (Miami Beach)</li>
+      <li>Golfers from both communities playing as two teams</li><li>Mahjong players gathering at one shared event</li></ul>
+      <div class="tbc"><div class="tbc-l">To confirm</div><div class="tbc-h">Audience numbers</div><div class="tbc-t">Expected golfers and mahjong players, and past-year attendance.</div></div></div>
+    <div><div class="h3">Your Impact</div>
+      <div class="tbc"><div class="tbc-l">To confirm</div><div class="tbc-h">What sponsorship supports</div><div class="tbc-t">Which MARJCC and MBJCC programs the funds raised will support, and any fundraising goal.</div></div>
+      <div class="tbc"><div class="tbc-l">To confirm</div><div class="tbc-h">Past tournaments</div><div class="tbc-t">Highlights from past Golf &amp; Games Classics: years running, players, funds raised.</div></div></div>
+  </div>
+  <div class="h3 center">Sponsor Testimonials</div>
+  <div class="tbc"><div class="tbc-l">To confirm</div><div class="tbc-h">Quotes from past sponsors</div><div class="tbc-t">Two or three short quotes from past Golf &amp; Games Classic sponsors, with their names and companies.</div></div>
+</div>
+<div class="page overview"><div class="run">Golf &amp; Games Classic &nbsp;•&nbsp; Sponsorship Opportunities</div>
+  <div class="foot"><span>Friday, March 12, 2027 &nbsp;•&nbsp; Miami Beach Golf Club</span><span class="pn"></span></div><div class="sec"><div class="sec-t">Sponsorships at a Glance</div></div>
+  <div class="ov">
+    <div><div class="h3">Golf</div><table><tr><td class="on">Title Sponsor</td><td class="oq">2 avail.</td><td class="op">$15,000</td></tr><tr><td class="on">Shirt Sponsor</td><td class="oq">2 avail.</td><td class="op">$10,000</td></tr><tr><td class="on">Presenting Sponsors</td><td class="oq"></td><td class="op">$7,500</td></tr><tr><td class="on">Golf Bag Sponsor</td><td class="oq">2 avail.</td><td class="op">$6,500</td></tr><tr><td class="on">Lunch Sponsor</td><td class="oq">1 avail.</td><td class="op">$5,000</td></tr><tr><td class="on">Awards Sponsor</td><td class="oq">1 avail.</td><td class="op">$5,000</td></tr><tr><td class="on">All-Day Hospitality Lounge Sponsor</td><td class="oq">1 avail.</td><td class="op">$5,000</td></tr><tr><td class="on">Hole-In-One Sponsor</td><td class="oq">1 avail.</td><td class="op">$4,000</td></tr><tr><td class="on">Closest to the Pin Sponsor</td><td class="oq">2 avail.</td><td class="op">$3,600</td></tr><tr><td class="on">Longest Drive Sponsor</td><td class="oq">2 avail.</td><td class="op">$3,600</td></tr><tr><td class="on">Bazooka Launcher Hole Sponsor</td><td class="oq">2 avail.</td><td class="op">$3,600</td></tr><tr><td class="on">Putting Green Sponsor</td><td class="oq">2 avail.</td><td class="op">$3,600</td></tr><tr><td class="on">Golf Score Card Sponsor</td><td class="oq">2 avail.</td><td class="op">$3,600</td></tr><tr><td class="on">Golf Ball Sponsor</td><td class="oq">2 avail.</td><td class="op">$3,600</td></tr><tr><td class="on">The Sweet Spot Candy Cart</td><td class="oq">1 avail.</td><td class="op">$3,000</td></tr><tr><td class="on">Exclusive Tee Sponsor</td><td class="oq">10 avail.</td><td class="op">$2,500</td></tr><tr><td class="on">Hosting Sponsor</td><td class="oq">1 avail.</td><td class="op">$2,500</td></tr><tr><td class="on">Cigar and Whiskey Lounge</td><td class="oq">1 avail.</td><td class="op">$2,500</td></tr><tr><td class="on">Driving Range Sponsor</td><td class="oq">2 avail.</td><td class="op">$2,000</td></tr><tr><td class="on">Super Cart Sponsor</td><td class="oq">2 avail.</td><td class="op">$2,000</td></tr><tr><td class="on">Tee Sponsor (4 per hole)</td><td class="oq"></td><td class="op">$1,200</td></tr></table></div>
+    <div><div class="h3">Mahjong</div><table><tr><td class="on">Mahjong Title Sponsor</td><td class="oq">2 avail.</td><td class="op">$5,000</td></tr><tr><td class="on">Table Sponsor</td><td class="oq"></td><td class="op">$1,500</td></tr><tr><td class="on">Scorecard Sponsor</td><td class="oq"></td><td class="op">$500</td></tr></table>
+      <div class="h3" style="margin-top:26px">Registration</div><table><tr><td class="on">Golf &middot; Individual Registration</td><td class="oq"></td><td class="op">$600</td></tr><tr><td class="on">Golf &middot; Foursome</td><td class="oq"></td><td class="op">$1,800</td></tr><tr><td class="on">Mahjong &middot; Individual Registration</td><td class="oq"></td><td class="op">$136</td></tr><tr><td class="on">Mahjong &middot; Full Table</td><td class="oq"></td><td class="op">$500</td></tr></table>
+      <p class="ovnote">Full benefits for every sponsorship are on the following pages.</p></div>
+  </div></div>
 <div class="page"><div class="run">Golf &amp; Games Classic &nbsp;•&nbsp; Sponsorship Opportunities</div>
-  <div class="foot"><span>Friday, March 12, 2027 &nbsp;•&nbsp; Miami Beach Golf Club</span><span>2</span></div><div class="sec"><div class="sec-t">Golf Sponsorships</div><div class="sec-s">Signature Sponsors</div></div>
+  <div class="foot"><span>Friday, March 12, 2027 &nbsp;•&nbsp; Miami Beach Golf Club</span><span class="pn"></span></div><div class="sec"><div class="sec-t">Golf Sponsorships</div><div class="sec-s">Signature Sponsors</div></div>
   <div class="stack"><div class="card wide">
     <div class="head"><div class="name">Title Sponsor</div><div class="price">$15,000</div></div>
     <div class="meta">2 available &nbsp;•&nbsp; Includes 8 registrations (2 foursomes)</div>
@@ -88,7 +169,7 @@ html,body{margin:0;background:#3A413A}
     <ul class="ben"><li>Name/logo on one sleeve of the tournament shirt</li><li>Name/logo on all printed and digital event materials</li><li>Logo on the <span class="nowrap">Golf&nbsp;&amp;&nbsp;Games&nbsp;Classic</span> event banner</li><li>Logo on the MARJCC and MBJCC websites</li><li>Promotional item in the event swag bag</li><li>1 complimentary tee sign</li></ul>
   </div></div></div>
 <div class="page"><div class="run">Golf &amp; Games Classic &nbsp;•&nbsp; Sponsorship Opportunities</div>
-  <div class="foot"><span>Friday, March 12, 2027 &nbsp;•&nbsp; Miami Beach Golf Club</span><span>3</span></div><div class="sec"><div class="sec-t">Golf Sponsorships</div></div><div class="grid"><div class="card">
+  <div class="foot"><span>Friday, March 12, 2027 &nbsp;•&nbsp; Miami Beach Golf Club</span><span class="pn"></span></div><div class="sec"><div class="sec-t">Golf Sponsorships</div></div><div class="grid"><div class="card">
     <div class="head"><div class="name">Presenting Sponsors</div><div class="price">$7,500</div></div>
     <div class="meta">Includes 8 registrations (2 foursomes)</div>
     <ul class="ben"><li>Presenting sponsor status</li><li>Logo on all promotional materials</li><li>Corporate banner at one spot on the course (sponsor supplies)</li><li>Tee sign recognition on all tees</li><li>Logo on the <span class="nowrap">Golf&nbsp;&amp;&nbsp;Games&nbsp;Classic</span> event banner</li><li>Logo on the MARJCC and MBJCC websites</li><li>Branded giveaways to all golfers</li></ul>
@@ -106,7 +187,7 @@ html,body{margin:0;background:#3A413A}
     <ul class="ben"><li>Naming of the awards ceremony, with banner signage</li><li>Presentation of golfer awards and prizes</li><li>Logo on the <span class="nowrap">Golf&nbsp;&amp;&nbsp;Games&nbsp;Classic</span> event banner</li><li>Logo on the MARJCC and MBJCC websites</li><li>Promotional item in the event swag bag</li></ul>
   </div></div></div>
 <div class="page dense"><div class="run">Golf &amp; Games Classic &nbsp;•&nbsp; Sponsorship Opportunities</div>
-  <div class="foot"><span>Friday, March 12, 2027 &nbsp;•&nbsp; Miami Beach Golf Club</span><span>4</span></div><div class="sec"><div class="sec-t">Golf Sponsorships</div></div><div class="grid"><div class="card">
+  <div class="foot"><span>Friday, March 12, 2027 &nbsp;•&nbsp; Miami Beach Golf Club</span><span class="pn"></span></div><div class="sec"><div class="sec-t">Golf Sponsorships</div></div><div class="grid"><div class="card">
     <div class="head"><div class="name">All-Day Hospitality Lounge Sponsor</div><div class="price">$5,000</div></div>
     <div class="meta">1 available &nbsp;•&nbsp; Includes 4 registrations (1 foursome)</div>
     <ul class="ben"><li>Name on the Hospitality Lounge at the front of the course (check-in, breakfast, gifting experience, main bar and snack area)</li><li>Logo on the <span class="nowrap">Golf&nbsp;&amp;&nbsp;Games&nbsp;Classic</span> event banner</li><li>Logo on the MARJCC and MBJCC websites</li><li>Promotional item in the event swag bag</li></ul>
@@ -132,7 +213,7 @@ html,body{margin:0;background:#3A413A}
     <ul class="ben"><li>Name/logo on signage at the putting green</li><li>Featured on the event schedule for the Putt for Cash contest</li><li>Logo on the <span class="nowrap">Golf&nbsp;&amp;&nbsp;Games&nbsp;Classic</span> event banner</li><li>Logo on the MARJCC and MBJCC websites</li></ul>
   </div></div></div>
 <div class="page dense"><div class="run">Golf &amp; Games Classic &nbsp;•&nbsp; Sponsorship Opportunities</div>
-  <div class="foot"><span>Friday, March 12, 2027 &nbsp;•&nbsp; Miami Beach Golf Club</span><span>5</span></div><div class="sec"><div class="sec-t">Golf Sponsorships</div></div><div class="grid"><div class="card">
+  <div class="foot"><span>Friday, March 12, 2027 &nbsp;•&nbsp; Miami Beach Golf Club</span><span class="pn"></span></div><div class="sec"><div class="sec-t">Golf Sponsorships</div></div><div class="grid"><div class="card">
     <div class="head"><div class="name">Golf Score Card Sponsor</div><div class="price">$3,600</div></div>
     <div class="meta">2 available &nbsp;•&nbsp; Includes 4 registrations (1 foursome)</div>
     <ul class="ben"><li>Name/logo on every golfer's score card</li><li>Logo on the <span class="nowrap">Golf&nbsp;&amp;&nbsp;Games&nbsp;Classic</span> event banner</li><li>Logo on the MARJCC and MBJCC websites</li></ul>
@@ -158,7 +239,7 @@ html,body{margin:0;background:#3A413A}
     <ul class="ben"><li>Name on the on-course cigar and whiskey lounge</li><li>Logo on the <span class="nowrap">Golf&nbsp;&amp;&nbsp;Games&nbsp;Classic</span> event banner</li><li>Logo on the MARJCC and MBJCC websites</li></ul>
   </div></div></div>
 <div class="page p6"><div class="run">Golf &amp; Games Classic &nbsp;•&nbsp; Sponsorship Opportunities</div>
-  <div class="foot"><span>Friday, March 12, 2027 &nbsp;•&nbsp; Miami Beach Golf Club</span><span>6</span></div><div class="sec"><div class="sec-t">Golf Sponsorships</div></div><div class="blk b1"><div class="card">
+  <div class="foot"><span>Friday, March 12, 2027 &nbsp;•&nbsp; Miami Beach Golf Club</span><span class="pn"></span></div><div class="sec"><div class="sec-t">Golf Sponsorships</div></div><div class="blk b1"><div class="card">
     <div class="head"><div class="name">Driving Range Sponsor</div><div class="price">$2,000</div></div>
     <div class="meta">2 available</div>
     <ul class="ben"><li>Name/logo on signage at the driving range</li><li>Logo on the <span class="nowrap">Golf&nbsp;&amp;&nbsp;Games&nbsp;Classic</span> event banner</li><li>Logo on the MARJCC and MBJCC websites</li></ul>
@@ -185,21 +266,43 @@ html,body{margin:0;background:#3A413A}
     <ul class="ben"><li>Logo on all mahjong score cards</li><li>Logo on the <span class="nowrap">Golf&nbsp;&amp;&nbsp;Games&nbsp;Classic</span> event banner</li><li>Logo on the MARJCC and MBJCC websites</li></ul>
   </div></div></div>
 <div class="page"><div class="run">Golf &amp; Games Classic &nbsp;•&nbsp; Sponsorship Opportunities</div>
-  <div class="foot"><span>Friday, March 12, 2027 &nbsp;•&nbsp; Miami Beach Golf Club</span><span>7</span></div><div class="sec"><div class="sec-t">Registration</div><div class="sec-s">Play in the tournament</div></div>
+  <div class="foot"><span>Friday, March 12, 2027 &nbsp;•&nbsp; Miami Beach Golf Club</span><span class="pn"></span></div><div class="sec"><div class="sec-t">Registration</div><div class="sec-s">Play in the tournament</div></div>
   <table class="reg"><tr><td class="rn">Golf &nbsp;&middot;&nbsp; Individual Registration</td><td class="rp">1 player</td><td class="ri"></td><td class="rv">$600</td></tr><tr><td class="rn">Golf &nbsp;&middot;&nbsp; Foursome</td><td class="rp">4 players</td><td class="ri">Golf cart sign with name/logo</td><td class="rv">$1,800</td></tr><tr><td class="rn">Mahjong &nbsp;&middot;&nbsp; Individual Registration</td><td class="rp">1 player</td><td class="ri"></td><td class="rv">$136</td></tr><tr><td class="rn">Mahjong &nbsp;&middot;&nbsp; Full Table</td><td class="rp">4 players</td><td class="ri"></td><td class="rv">$500</td></tr></table>
   <div class="reserve">
-    <div class="sec-t" style="font-size:34px">Reserve Your Sponsorship</div>
+    <div class="sec-t" style="font-size:34px">Ready to Play or Sponsor?</div>
     <p class="lead">Team MARJCC vs. Team MBJCC. Golf: May the best team win! Mahjong: Everyone plays together!</p>
-    <div class="contact"><div class="lbl">For more information, please contact:</div>
-  <div>MARJCC: Roxana Markus &ndash; RoxanaM@marjcc.org</div><div>MBJCC: Karen Sepsenwol &ndash; karen@mbjcc.org</div></div>
+    <p class="lead" style="font-style:normal;font-family:Poppins,Arial,sans-serif;font-size:15px;color:#F4F3EE;margin-top:0">Use the sponsor commitment form on the next page, or contact us directly.</p>
+  </div></div>
+<div class="page form"><div class="run">Golf &amp; Games Classic &nbsp;•&nbsp; Sponsorship Opportunities</div>
+  <div class="foot"><span>Friday, March 12, 2027 &nbsp;•&nbsp; Miami Beach Golf Club</span><span class="pn"></span></div><div class="sec"><div class="sec-t">Sponsor Commitment Form</div></div>
+  <div class="fgrid">
+    <div class="fl"><span>Company / Sponsor name</span></div><div class="fl"><span>Contact name</span></div>
+    <div class="fl"><span>Email</span></div><div class="fl"><span>Phone</span></div>
+    <div class="fl wide"><span>Address</span></div>
+    <div class="fl wide"><span>Name as it should appear on signage and materials</span></div>
+  </div>
+  <div class="h3" style="margin:18px 60px 8px">Sponsorship level</div>
+  <div class="cks"><div class="ck"><span class="box"></span><span class="cn">Title Sponsor</span><span class="cp">$15,000</span></div><div class="ck"><span class="box"></span><span class="cn">Shirt Sponsor</span><span class="cp">$10,000</span></div><div class="ck"><span class="box"></span><span class="cn">Presenting Sponsors</span><span class="cp">$7,500</span></div><div class="ck"><span class="box"></span><span class="cn">Golf Bag Sponsor</span><span class="cp">$6,500</span></div><div class="ck"><span class="box"></span><span class="cn">Lunch Sponsor</span><span class="cp">$5,000</span></div><div class="ck"><span class="box"></span><span class="cn">Awards Sponsor</span><span class="cp">$5,000</span></div><div class="ck"><span class="box"></span><span class="cn">All-Day Hospitality Lounge Sponsor</span><span class="cp">$5,000</span></div><div class="ck"><span class="box"></span><span class="cn">Hole-In-One Sponsor</span><span class="cp">$4,000</span></div><div class="ck"><span class="box"></span><span class="cn">Closest to the Pin Sponsor</span><span class="cp">$3,600</span></div><div class="ck"><span class="box"></span><span class="cn">Longest Drive Sponsor</span><span class="cp">$3,600</span></div><div class="ck"><span class="box"></span><span class="cn">Bazooka Launcher Hole Sponsor</span><span class="cp">$3,600</span></div><div class="ck"><span class="box"></span><span class="cn">Putting Green Sponsor</span><span class="cp">$3,600</span></div><div class="ck"><span class="box"></span><span class="cn">Golf Score Card Sponsor</span><span class="cp">$3,600</span></div><div class="ck"><span class="box"></span><span class="cn">Golf Ball Sponsor</span><span class="cp">$3,600</span></div><div class="ck"><span class="box"></span><span class="cn">The Sweet Spot Candy Cart</span><span class="cp">$3,000</span></div><div class="ck"><span class="box"></span><span class="cn">Exclusive Tee Sponsor</span><span class="cp">$2,500</span></div><div class="ck"><span class="box"></span><span class="cn">Hosting Sponsor</span><span class="cp">$2,500</span></div><div class="ck"><span class="box"></span><span class="cn">Cigar and Whiskey Lounge</span><span class="cp">$2,500</span></div><div class="ck"><span class="box"></span><span class="cn">Driving Range Sponsor</span><span class="cp">$2,000</span></div><div class="ck"><span class="box"></span><span class="cn">Super Cart Sponsor</span><span class="cp">$2,000</span></div><div class="ck"><span class="box"></span><span class="cn">Tee Sponsor (4 per hole)</span><span class="cp">$1,200</span></div><div class="ck"><span class="box"></span><span class="cn">Mahjong Title Sponsor</span><span class="cp">$5,000</span></div><div class="ck"><span class="box"></span><span class="cn">Table Sponsor</span><span class="cp">$1,500</span></div><div class="ck"><span class="box"></span><span class="cn">Scorecard Sponsor</span><span class="cp">$500</span></div></div>
+  <div class="fgrid" style="margin-top:14px">
+    <div class="fl"><span>Golf player names (foursome)</span></div><div class="fl"><span>Mahjong player names (table)</span></div>
+  </div>
+  <div class="pay">
+    <div class="h3">Payment</div>
+    <div class="ck inline"><span class="box"></span><span class="cn">Credit card</span></div><div class="ck inline"><span class="box"></span><span class="cn">Check</span></div><div class="ck inline"><span class="box"></span><span class="cn">Online</span></div>
+    <div class="tbc"><div class="tbc-l">To confirm</div><div class="tbc-h">Payment details</div><div class="tbc-t">Who checks are payable to (MARJCC or MBJCC), the online payment link, and the deadline for sponsor logos.</div></div>
   </div></div>
 <div class="page back">
   <img class="wm2" src="../assets/golf-games-classic-wordmark-kicker.svg" alt="Two JCCs. One Tournament. Golf &amp; Games Classic">
-  <div class="vs" style="top:430px">MARJCC <span class="gold">vs.</span> MBJCC</div>
-  <div class="closing">Two communities.<br>One unforgettable day!</div>
-  <div class="date" style="top:690px">Friday &nbsp;|&nbsp; March 12, 2027</div>
-  <div class="venue" style="top:738px">Miami Beach Golf Club</div>
-  <div style="position:absolute;left:0;right:0;top:810px"><div class="contact"><div class="lbl">For more information, please contact:</div>
-  <div>MARJCC: Roxana Markus &ndash; RoxanaM@marjcc.org</div><div>MBJCC: Karen Sepsenwol &ndash; karen@mbjcc.org</div></div></div>
+  <div class="vs" style="top:390px">MARJCC <span class="gold">vs.</span> MBJCC</div>
+  <div class="closing" style="top:450px">Two communities.<br>One unforgettable day!</div>
+  <div class="date" style="top:590px">Friday &nbsp;|&nbsp; March 12, 2027</div>
+  <div class="venue" style="top:636px">Miami Beach Golf Club</div>
+  <div class="partner">
+    <div class="h3 center" style="margin-bottom:14px">Let&rsquo;s Partner</div>
+    <div class="pcols">
+      <div><div class="pj">MARJCC</div><div class="pn2">Roxana Markus</div><div class="pt">Chief Development Officer</div><div>RoxanaM@marjcc.org</div><div>305-932-4200 x189</div></div>
+      <div><div class="pj">MBJCC</div><div class="pn2">Karen Sepsenwol</div><div>karen@mbjcc.org</div></div>
+    </div>
+  </div>
   <img class="gmjf" src="../assets/gmjf-logo-white.png" alt="Greater Miami Jewish Federation">
 </div></body></html>
