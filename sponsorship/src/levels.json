@@ -1,0 +1,328 @@
+{
+ "golf": [
+  {
+   "name": "Title Sponsor",
+   "qty": 2,
+   "price": 15000,
+   "registrations": "8 (2 Foursomes)",
+   "benefits": [
+    "Corporate name in the event title and tournament logo",
+    "Title branding on all on-site signage",
+    "Name/logo on all printed and digital event materials",
+    "Corporate banners throughout the course (sponsor supplies)",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites",
+    "Logo on tournament coffee cups and mulligan tickets",
+    "Opportunity to speak at the awards lunch",
+    "Branded giveaways to all golfers",
+    "Promotional item in the event swag bag",
+    "1 complimentary tee sign"
+   ]
+  },
+  {
+   "name": "Shirt Sponsor",
+   "qty": 2,
+   "price": 10000,
+   "registrations": "8 (2 Foursomes)",
+   "benefits": [
+    "Name/logo on one sleeve of the tournament shirt",
+    "Name/logo on all printed and digital event materials",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites",
+    "Promotional item in the event swag bag",
+    "1 complimentary tee sign"
+   ]
+  },
+  {
+   "name": "Presenting Sponsors",
+   "qty": null,
+   "price": 7500,
+   "registrations": "8 (2 Foursomes)",
+   "benefits": [
+    "Presenting sponsor status",
+    "Logo on all promotional materials",
+    "Corporate banner at one spot on the course (sponsor supplies)",
+    "Tee sign recognition on all tees",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites",
+    "Branded giveaways to all golfers"
+   ]
+  },
+  {
+   "name": "Golf Bag Sponsor",
+   "qty": 2,
+   "price": 6500,
+   "registrations": "4 (1 Foursome)",
+   "benefits": [
+    "Name/logo on the golf bag given to every golfer",
+    "Logo on select gift items and banner signage at the gifting experience",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites",
+    "Promotional item in the event swag bag"
+   ]
+  },
+  {
+   "name": "Lunch Sponsor",
+   "qty": 1,
+   "price": 5000,
+   "registrations": "4 (1 Foursome)",
+   "benefits": [
+    "Naming of the lunch, with banner signage",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites",
+    "Promotional item in the event swag bag"
+   ]
+  },
+  {
+   "name": "Awards Sponsor",
+   "qty": 1,
+   "price": 5000,
+   "registrations": "4 (1 Foursome)",
+   "benefits": [
+    "Naming of the awards ceremony, with banner signage",
+    "Presentation of golfer awards and prizes",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites",
+    "Promotional item in the event swag bag"
+   ]
+  },
+  {
+   "name": "All-Day Hospitality Lounge Sponsor",
+   "qty": 1,
+   "price": 5000,
+   "registrations": "4 (1 Foursome)",
+   "benefits": [
+    "Name on the Hospitality Lounge at the front of the course (check-in, breakfast, gifting experience, main bar and snack area)",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites",
+    "Promotional item in the event swag bag"
+   ]
+  },
+  {
+   "name": "Hole-In-One Sponsor",
+   "qty": 1,
+   "price": 4000,
+   "registrations": "4 (1 Foursome)",
+   "benefits": [
+    "Name/logo on signage at the Hole-In-One hole",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites",
+    "Promotional item in the event swag bag"
+   ]
+  },
+  {
+   "name": "Closest to the Pin Sponsor",
+   "qty": 2,
+   "price": 3600,
+   "registrations": "4 (1 Foursome)",
+   "benefits": [
+    "Name/logo on signage at the Closest to the Pin hole",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites",
+    "Promotional item in the event swag bag"
+   ]
+  },
+  {
+   "name": "Longest Drive Sponsor",
+   "qty": 2,
+   "price": 3600,
+   "registrations": "4 (1 Foursome)",
+   "benefits": [
+    "Name/logo on signage at the Longest Drive hole",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites",
+    "Promotional item in the event swag bag"
+   ]
+  },
+  {
+   "name": "Bazooka Launcher Hole Sponsor",
+   "qty": 2,
+   "price": 3600,
+   "registrations": "4 (1 Foursome)",
+   "benefits": [
+    "Sponsor signage at the Bazooka Launcher Hole",
+    "Company shout-outs from the professional team running the hole",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites"
+   ]
+  },
+  {
+   "name": "Putting Green Sponsor",
+   "qty": 2,
+   "price": 3600,
+   "registrations": "4 (1 Foursome)",
+   "benefits": [
+    "Name/logo on signage at the putting green",
+    "Featured on the event schedule for the Putt for Cash contest",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites"
+   ]
+  },
+  {
+   "name": "Golf Score Card Sponsor",
+   "qty": 2,
+   "price": 3600,
+   "registrations": "4 (1 Foursome)",
+   "benefits": [
+    "Name/logo on every golfer's score card",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites"
+   ]
+  },
+  {
+   "name": "Golf Ball Sponsor",
+   "qty": 2,
+   "price": 3600,
+   "registrations": "4 (1 Foursome)",
+   "benefits": [
+    "Name/logo on a sleeve of golf balls for every golfer",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites"
+   ]
+  },
+  {
+   "name": "The Sweet Spot Candy Cart",
+   "qty": 1,
+   "price": 3000,
+   "registrations": "2",
+   "benefits": [
+    "Logo on the bags golfers fill at The Sweet Spot candy cart",
+    "Logo prominently displayed at the cart",
+    "Listed in all marketing materials",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites"
+   ]
+  },
+  {
+   "name": "Exclusive Tee Sponsor",
+   "qty": 10,
+   "price": 2500,
+   "registrations": "2",
+   "benefits": [
+    "Exclusive name/logo on signage at one hole (only sponsor on that tee)",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites"
+   ]
+  },
+  {
+   "name": "Hosting Sponsor",
+   "qty": 1,
+   "price": 2500,
+   "registrations": "2",
+   "benefits": [
+    "Hosting sponsor status",
+    "Tee sign recognition on all tees",
+    "Branded giveaways to all golfers",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites"
+   ]
+  },
+  {
+   "name": "Cigar and Whiskey Lounge",
+   "qty": 1,
+   "price": 2500,
+   "registrations": "2",
+   "benefits": [
+    "Name on the on-course cigar and whiskey lounge",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites"
+   ]
+  },
+  {
+   "name": "Driving Range Sponsor",
+   "qty": 2,
+   "price": 2000,
+   "registrations": "0",
+   "benefits": [
+    "Name/logo on signage at the driving range",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites"
+   ]
+  },
+  {
+   "name": "Super Cart Sponsor",
+   "qty": 2,
+   "price": 2000,
+   "registrations": "0",
+   "benefits": [
+    "Name/logo on signage at the hole",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites"
+   ]
+  },
+  {
+   "name": "Tee Sponsor (4 per hole)",
+   "qty": null,
+   "price": 1200,
+   "registrations": "0",
+   "benefits": [
+    "Name/logo on signage at one hole (shared with up to 3 other sponsors)",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites"
+   ]
+  }
+ ],
+ "mahjong": [
+  {
+   "name": "Mahjong Title Sponsor",
+   "qty": 2,
+   "price": 5000,
+   "registrations": "8 (2 Tables)",
+   "benefits": [
+    "Corporate name in the mahjong event title",
+    "Name/logo on all printed and digital event materials",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites",
+    "Promotional item in the event swag bag"
+   ]
+  },
+  {
+   "name": "Table Sponsor",
+   "qty": null,
+   "price": 1500,
+   "registrations": "4 (1 Table)",
+   "benefits": [
+    "Logo on all mahjong tables the day of the event",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites"
+   ]
+  },
+  {
+   "name": "Scorecard Sponsor",
+   "qty": null,
+   "price": 500,
+   "registrations": "0",
+   "benefits": [
+    "Logo on all mahjong score cards",
+    "Logo on the Golf & Games Classic event banner",
+    "Logo on the MARJCC and MBJCC websites"
+   ]
+  }
+ ],
+ "registration": [
+  {
+   "name": "Golf · Individual Registration",
+   "price": 600,
+   "players": "1",
+   "includes": null
+  },
+  {
+   "name": "Golf · Foursome",
+   "price": 1800,
+   "players": "4",
+   "includes": "Golf cart sign with name/logo"
+  },
+  {
+   "name": "Mahjong · Individual Registration",
+   "price": 136,
+   "players": "1",
+   "includes": null
+  },
+  {
+   "name": "Mahjong · Full Table",
+   "price": 500,
+   "players": "4",
+   "includes": null
+  }
+ ]
+}
