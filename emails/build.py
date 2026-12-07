@@ -66,9 +66,36 @@ rem += row(f'<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;l
 rem += GOLF_MAHJONG
 rem += BUTTON_PLACEHOLDER + row('', '14px 0 0') + COMING + CONTACT
 
+# ---- sponsorship (sent by Roxana to prospective sponsors) ----
+import json as _json
+_L = _json.load(open(os.path.join(HERE, '..', 'sponsorship', 'src', 'levels.json')))
+BOOKLET_URL = A + '/sponsorship-opportunities.pdf'
+def _money(n): return '${:,}'.format(int(n))
+def _esc(x): return str(x).replace('&', '&amp;')
+def _rows(items, label_key='name'):
+    out = ''
+    for it in items:
+        out += (f'<tr><td style="padding:9px 4px;border-bottom:1px solid {LINE};font-family:Georgia,serif;font-size:16px;color:{WHITE};text-align:left">{_esc(it[label_key])}</td>'
+                f'<td style="padding:9px 4px;border-bottom:1px solid {LINE};font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:{GOLD};text-align:right;white-space:nowrap">{_money(it["price"])}</td></tr>')
+    return out
+def _table(title, items):
+    return row(f'<div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:3px;font-weight:bold;color:{GOLD};padding-bottom:8px">{title}</div>'
+               f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid {GOLD}">{_rows(items)}</table>', '22px 40px 4px')
+BOOKLET_BUTTON = row(f'<a href="{BOOKLET_URL}" style="display:inline-block;border:2px solid {WHITE};border-radius:40px;padding:14px 34px;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:15px;letter-spacing:1px;color:{WHITE};text-decoration:none;white-space:nowrap">SEE ALL SPONSORSHIP BENEFITS (PDF)</a>', '26px 20px 6px')
+sp = hero('hero-sponsorship.jpg', 'MARJCC and MBJCC present the Golf &amp; Games Classic: sponsorship opportunities. Friday, March 12, 2027, Miami Beach Golf Club. Team MARJCC vs. Team MBJCC.')
+sp += row(f'<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:{WHITE}">MARJCC and MBJCC invite you to sponsor the <b>{EVENT}</b>, a golf and mahjong tournament on Friday, March 12, 2027 at the Miami Beach Golf Club. Here are this year&rsquo;s sponsorship opportunities.</div>', '30px 44px 0')
+sp += BOOKLET_BUTTON
+sp += _table('GOLF SPONSORSHIPS', _L['golf'])
+sp += _table('MAHJONG SPONSORSHIPS', _L['mahjong'])
+sp += _table('REGISTRATION', [{'name': r['name'], 'price': r['price']} for r in _L['registration']])
+sp += row(f'<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:{SILVER}">Every sponsorship&rsquo;s benefits, quantities and included registrations are in the sponsorship booklet (PDF).</div>', '16px 40px 0')
+sp += row(f'<div style="font-family:Georgia,serif;font-size:24px;color:{WHITE}">Two communities. One unforgettable day!</div>', '26px 30px 4px')
+sp += CONTACT
+
 pages = {
     'save-the-date': page('Save the date: Golf &amp; Games Classic, March 12', 'Friday, March 12, 2027 at the Miami Beach Golf Club. Two JCCs. One tournament. One friendly rivalry!', std),
     'reminder': page('Reminder: Save March 12 for the Golf &amp; Games Classic', 'Save March 12 for the Golf & Games Classic at the Miami Beach Golf Club.', rem),
+    'sponsorship': page('Sponsorship Opportunities: Golf &amp; Games Classic, March 12', 'Sponsor the Golf & Games Classic: MARJCC vs. MBJCC, Friday, March 12, 2027 at the Miami Beach Golf Club.', sp),
 }
 FOOT = f'''--
 Golf & Games Classic · Miami Beach Golf Club · Friday, March 12, 2027
@@ -117,6 +144,38 @@ MBJCC: Karen Sepsenwol - karen@mbjcc.org
 
 ''' + FOOT,
 }
+def _sp_text():
+    g = '\n'.join(f"  {x['name']}: {_money(x['price'])}" for x in _L['golf'])
+    m = '\n'.join(f"  {x['name']}: {_money(x['price'])}" for x in _L['mahjong'])
+    r = '\n'.join(f"  {x['name'].replace(' · ', ' - ')}: {_money(x['price'])}" for x in _L['registration'])
+    return f"""TWO JCCs. ONE TOURNAMENT.
+GOLF & GAMES CLASSIC
+SPONSORSHIP OPPORTUNITIES
+Friday | March 12, 2027 · Miami Beach Golf Club
+Team MARJCC vs. Team MBJCC
+
+MARJCC and MBJCC invite you to sponsor the Golf & Games Classic, a golf and mahjong tournament on Friday, March 12, 2027 at the Miami Beach Golf Club.
+
+All sponsorship benefits (PDF): {BOOKLET_URL}
+
+GOLF SPONSORSHIPS
+{g}
+
+MAHJONG SPONSORSHIPS
+{m}
+
+REGISTRATION
+{r}
+
+Two communities. One unforgettable day!
+
+For more information, please contact:
+MARJCC: Roxana Markus - RoxanaM@marjcc.org
+MBJCC: Karen Sepsenwol - karen@mbjcc.org
+
+""" + FOOT
+texts['sponsorship'] = _sp_text()
+
 for t in pages:
     os.makedirs(os.path.join(HERE, t), exist_ok=True)
     open(os.path.join(HERE, t, 'index.html'), 'w').write(pages[t])

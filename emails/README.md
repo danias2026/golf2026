@@ -53,3 +53,12 @@ The save-the-date images are hosted on the MARJCC website:
 - https://marjcc.org/wp-content/uploads/2024/03/gmjf-logo-white.png
 
 `send.mjs` uses `https://marjcc.org/wp-content/uploads/2024/03` as the default `ASSET_BASE_URL`. The reminder email also needs `hero-reminder.jpg` uploaded to the same folder before it is sent.
+
+## Sponsorship email
+
+- Template: `sponsorship/` (built by `build.py` from `../sponsorship/src/levels.json`, so prices always match the booklet).
+- Sender: Roxana (`--sender roxana` is the default for this template). Subject: "Sponsorship Opportunities: MARJCC vs MBJCC Golf & Games Classic, March 12".
+- Before sending, upload these two files to https://marjcc.org/wp-content/uploads/2024/03/ with the exact same names:
+  - `assets/hero-sponsorship.jpg` (email header)
+  - `assets/sponsorship-opportunities.pdf` (the booklet; the email button links to it)
+- Test first: `npm run send -- --template sponsorship --test` (goes to DaniaS@marjcc.org only), then wait for approval.

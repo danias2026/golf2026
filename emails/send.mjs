@@ -29,8 +29,9 @@ const SENDERS = {
 const SUBJECTS = {
   'save-the-date': 'Save the Date: MARJCC vs MBJCC Golf & Games Classic, March 12',
   reminder: 'Reminder: Save March 12 for the Golf & Games Classic',
+  sponsorship: 'Sponsorship Opportunities: MARJCC vs MBJCC Golf & Games Classic, March 12',
 };
-const DEFAULT_SENDER = { 'save-the-date': 'info', reminder: 'info' };
+const DEFAULT_SENDER = { 'save-the-date': 'info', reminder: 'info', sponsorship: 'roxana' };
 const API = 'https://api.resend.com';
 const HERE = new URL('./', import.meta.url);
 const APPROVALS = new URL('./.approvals/', HERE);
@@ -54,7 +55,7 @@ function args() {
 
 const opt = args();
 const template = opt.template || 'save-the-date';
-if (!SUBJECTS[template]) fail(`Plantilla desconocida "${template}". Usa save-the-date o reminder.`);
+if (!SUBJECTS[template]) fail(`Plantilla desconocida "${template}". Usa save-the-date, reminder o sponsorship.`);
 
 const senderKey = opt.sender || DEFAULT_SENDER[template];
 if (!opt.from && !SENDERS[senderKey]) fail(`Remitente desconocido "${senderKey}". Usa --sender info o --sender roxana, o --from "Nombre <correo>".`);
@@ -122,7 +123,9 @@ if (inline) {
     const content = (await readFile(new URL(`./assets/${f}`, HERE))).toString('base64');
     attachments.push({ filename: f, content, content_id: cid });
   }
-  text = text.replaceAll('{{ASSET_BASE_URL}}', '');
+  // Non-image links (e.g. the sponsorship PDF) still point to the hosted folder.
+  html = html.replaceAll('{{ASSET_BASE_URL}}', base);
+  text = text.replaceAll('{{ASSET_BASE_URL}}', base);
 } else {
   html = html.replaceAll('{{ASSET_BASE_URL}}', base);
   text = text.replaceAll('{{ASSET_BASE_URL}}', base);
