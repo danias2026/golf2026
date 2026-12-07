@@ -17,3 +17,6 @@ Gold dashed "To confirm" boxes mark facts still needed: audience numbers, what s
 ## Notes
 - The photo is the temporary placeholder; replace `assets/event-photo-faded.png` once the licensed stock photo arrives (the fade is baked into the PNG so the PDF keeps it).
 - Prices, quantities, registrations and benefits are exactly as in the spreadsheet.
+
+## Review copy for Roxana
+`REVIEW=1 node src/build.js` builds `review/sponsorship-opportunities-REVIEW.pdf`: the same package with sample text in place of missing information. Pink highlights = information needed; blue = please confirm. Every page carries a legend banner. Do not send this version to sponsors.

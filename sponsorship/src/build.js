@@ -7,7 +7,12 @@ const D = JSON.parse(fs.readFileSync(path.join(__dirname, 'levels.json'), 'utf8'
 const OUT = path.resolve(__dirname, '..');
 const A = '../assets/';
 
+const REVIEW = process.env.REVIEW === '1';
+// Review copy for Roxana: pink = information needed (sample text shown), blue = please confirm.
+const need = (t) => REVIEW ? `<mark class="need">${t}</mark>` : t;
+const conf = (t) => REVIEW ? `<mark class="conf">${t}</mark>` : t;
 const money = (n) => '$' + Number(n).toLocaleString('en-US');
+const regMoney = (r) => (/Mahjong.*Individual/.test(r.name) ? conf(money(r.price)) : money(r.price));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const nb = (s) => esc(s).replace(/Golf &amp; Games Classic/g, '<span class="nowrap">Golf&nbsp;&amp;&nbsp;Games&nbsp;Classic</span>');
 const byName = (list, n) => { const x = list.find((s) => s.name === n); if (!x) throw new Error('missing ' + n); return x; };
@@ -63,7 +68,7 @@ pages.push(`<div class="page cover">
 </div>`);
 
 // ---- helpers for the expanded package ----
-const tbc = (label, text) => `<div class="tbc"><div class="tbc-l">To confirm</div><div class="tbc-h">${label}</div><div class="tbc-t">${text}</div></div>`;
+const tbc = (label, text, mock) => REVIEW && mock ? `<div class="mock">${mock}</div>` : `<div class="tbc"><div class="tbc-l">To confirm</div><div class="tbc-h">${label}</div><div class="tbc-t">${text}</div></div>`;
 const allLevels = [...D.golf, ...D.mahjong];
 const minP = Math.min(...allLevels.map((x) => x.price)), maxP = Math.max(...allLevels.map((x) => x.price));
 
@@ -71,7 +76,7 @@ const minP = Math.min(...allLevels.map((x) => x.price)), maxP = Math.max(...allL
 pages.push(`<div class="page about">${running()}${section('About the Classic')}
   <img class="aphoto" src="${A}event-photo-faded.png" alt="">
   <div class="copy c1">
-    <p>The <span class="nowrap">Golf&nbsp;&amp;&nbsp;Games&nbsp;Classic</span> is the Michael-Ann Russell JCC&rsquo;s annual golf tournament. This year, MARJCC and MBJCC (The Galbut Family Miami Beach JCC on the Simkins Family Campus) come together for <b>two JCCs, one tournament and one friendly rivalry</b>.</p>
+    <p>The <span class="nowrap">Golf&nbsp;&amp;&nbsp;Games&nbsp;Classic</span> is ${conf('the Michael-Ann Russell JCC&rsquo;s annual golf tournament')}. This year, MARJCC and MBJCC (The Galbut Family Miami Beach JCC on the Simkins Family Campus) come together for <b>two JCCs, one tournament and one friendly rivalry</b>.</p>
     <p>On Friday, March 12, 2027, Team MARJCC takes on Team MBJCC at the Miami Beach Golf Club. Golfers compete on the course: <i>may the best team win!</i> At the mahjong tables, <i>everyone plays together.</i></p>
   </div>
   <div class="h2">Why Sponsor?</div>
@@ -97,13 +102,13 @@ pages.push(`<div class="page glance">${running()}${section('At a Glance')}
     <div><div class="h3">Audience</div>
       <ul class="why"><li>Members, families and friends of MARJCC (North Miami Beach) and MBJCC (Miami Beach)</li>
       <li>Golfers from both communities playing as two teams</li><li>Mahjong players gathering at one shared event</li></ul>
-      ${tbc('Audience numbers', 'Expected golfers and mahjong players, and past-year attendance.')}</div>
+      ${tbc('Audience numbers', 'Expected golfers and mahjong players, and past-year attendance.', `<div class="mstats"><div><b>${need('[XXX]')}</b> golfers expected</div><div><b>${need('[XXX]')}</b> mahjong players expected</div><div>Last year: <b>${need('[XXX]')}</b> players and <b>${need('[XX]')}</b> sponsors</div></div>`)}</div>
     <div><div class="h3">Your Impact</div>
-      ${tbc('What sponsorship supports', 'Which MARJCC and MBJCC programs the funds raised will support, and any fundraising goal.')}
-      ${tbc('Past tournaments', 'Highlights from past Golf &amp; Games Classics: years running, players, funds raised.')}</div>
+      ${tbc('What sponsorship supports', 'Which MARJCC and MBJCC programs the funds raised will support, and any fundraising goal.', `<p class="mp">Proceeds from the Classic support ${need('[programs at MARJCC and MBJCC, e.g. scholarships, camp, senior services, youth sports]')}.</p><p class="mp">This year&rsquo;s goal: <b>${need('$[XXX,XXX]')}</b></p>`)}
+      ${tbc('Past tournaments', 'Highlights from past Golf &amp; Games Classics: years running, players, funds raised.', `<p class="mp">Since ${need('[year]')}, the Classic has welcomed ${need('[XXX]')} players and raised ${need('$[XXX,XXX]')} for ${need('[cause]')}.</p>`)}</div>
   </div>
   <div class="h3 center">Sponsor Testimonials</div>
-  ${tbc('Quotes from past sponsors', 'Two or three short quotes from past Golf &amp; Games Classic sponsors, with their names and companies.')}
+  ${tbc('Quotes from past sponsors', 'Two or three short quotes from past Golf &amp; Games Classic sponsors, with their names and companies.', `<div class="quotes"><div class="q">&ldquo;${need('[Short quote from a past sponsor about why they support the Golf &amp; Games Classic.]')}&rdquo;<div class="qa">&mdash; ${need('[Name], [Company]')}</div></div><div class="q">&ldquo;${need('[Second quote from a past sponsor or player.]')}&rdquo;<div class="qa">&mdash; ${need('[Name], [Company]')}</div></div></div>`)}
 </div>`);
 
 // 4. All levels at a glance
@@ -112,7 +117,7 @@ pages.push(`<div class="page overview">${running()}${section('Sponsorships at a 
   <div class="ov">
     <div><div class="h3">Golf</div><table>${D.golf.map(ovRow).join('')}</table></div>
     <div><div class="h3">Mahjong</div><table>${D.mahjong.map(ovRow).join('')}</table>
-      <div class="h3" style="margin-top:26px">Registration</div><table>${D.registration.map((r) => `<tr><td class="on">${esc(r.name).replace(' · ', ' &middot; ')}</td><td class="oq"></td><td class="op">${money(r.price)}</td></tr>`).join('')}</table>
+      <div class="h3" style="margin-top:26px">Registration</div><table>${D.registration.map((r) => `<tr><td class="on">${esc(r.name).replace(' · ', ' &middot; ')}</td><td class="oq"></td><td class="op">${regMoney(r)}</td></tr>`).join('')}</table>
       <p class="ovnote">Full benefits for every sponsorship are on the following pages.</p></div>
   </div></div>`);
 
@@ -127,7 +132,7 @@ pages.push(`<div class="page dense">${running()}${section('Golf Sponsorships')}<
 pages.push(`<div class="page p6">${running()}${section('Golf Sponsorships')}<div class="blk b1">${golfPages[4].map((n) => card(G(n))).join('')}</div>
   <div class="sec2"><div class="sec-t">Mahjong Sponsorships</div><div class="sec-s">Everyone plays together!</div></div><div class="blk b2">${D.mahjong.map((s) => card(s)).join('')}</div></div>`);
 // 7. Registration + how to reserve
-const regRows = D.registration.map((r) => `<tr><td class="rn">${esc(r.name).replace(' · ', ' &nbsp;&middot;&nbsp; ')}</td><td class="rp">${Number(r.players)} player${Number(r.players) === 1 ? '' : 's'}</td><td class="ri">${r.includes ? esc(r.includes) : ''}</td><td class="rv">${money(r.price)}</td></tr>`).join('');
+const regRows = D.registration.map((r) => `<tr><td class="rn">${esc(r.name).replace(' · ', ' &nbsp;&middot;&nbsp; ')}</td><td class="rp">${Number(r.players)} player${Number(r.players) === 1 ? '' : 's'}</td><td class="ri">${r.includes ? esc(r.includes) : ''}</td><td class="rv">${regMoney(r)}</td></tr>`).join('');
 pages.push(`<div class="page">${running()}${section('Registration', 'Play in the tournament')}
   <table class="reg">${regRows}</table>
   <div class="reserve">
@@ -153,7 +158,7 @@ pages.push(`<div class="page form">${running()}${section('Sponsor Commitment For
   <div class="pay">
     <div class="h3">Payment</div>
     <div class="ck inline"><span class="box"></span><span class="cn">Credit card</span></div><div class="ck inline"><span class="box"></span><span class="cn">Check</span></div><div class="ck inline"><span class="box"></span><span class="cn">Online</span></div>
-    ${tbc('Payment details', 'Who checks are payable to (MARJCC or MBJCC), the online payment link, and the deadline for sponsor logos.')}
+    ${tbc('Payment details', 'Who checks are payable to (MARJCC or MBJCC), the online payment link, and the deadline for sponsor logos.', `<p class="mp">Checks payable to: ${need('[MARJCC or MBJCC]')} &nbsp;•&nbsp; Pay online: ${need('[payment link]')}</p><p class="mp">Please send your logo (vector or high-resolution) to ${need('[email]')} by ${need('[logo deadline]')}.</p>`)}
   </div></div>`);
 
 // Back cover
@@ -166,8 +171,8 @@ pages.push(`<div class="page back">
   <div class="partner">
     <div class="h3 center" style="margin-bottom:14px">Let&rsquo;s Partner</div>
     <div class="pcols">
-      <div><div class="pj">MARJCC</div><div class="pn2">Roxana Markus</div><div class="pt">Chief Development Officer</div><div>RoxanaM@marjcc.org</div><div>305-932-4200 x189</div></div>
-      <div><div class="pj">MBJCC</div><div class="pn2">Karen Sepsenwol</div><div>karen@mbjcc.org</div></div>
+      <div><div class="pj">MARJCC</div><div class="pn2">Roxana Markus</div><div class="pt">${conf('Chief Development Officer')}</div><div>RoxanaM@marjcc.org</div><div>${conf('305-932-4200 x189')}</div></div>
+      <div><div class="pj">MBJCC</div><div class="pn2">Karen Sepsenwol</div>${REVIEW ? `<div class="pt">${need('[Title]')}</div>` : ''}<div>karen@mbjcc.org</div>${REVIEW ? `<div>${need('[Phone]')}</div>` : ''}</div>
     </div>
   </div>
   <img class="gmjf" src="${A}gmjf-logo-white.png" alt="Greater Miami Jewish Federation">
@@ -235,7 +240,7 @@ html,body{margin:0;background:#3A413A}
 .stat .d{font-size:11px;color:#B4BAB4;margin-top:4px}
 .glance .two{position:absolute;left:60px;right:60px;top:330px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
 .glance > .h3.center{position:absolute;left:0;right:0;top:660px}
-.glance > .tbc{position:absolute;left:100px;right:100px;top:706px}
+.glance > .tbc,.glance > .mock{position:absolute;left:100px;right:100px;top:706px}
 .tbc{border:1.5px dashed #DEC000;background:rgba(222,192,0,.07);padding:10px 14px;margin:10px 0}
 .tbc-l{font:400 11px 'Bebas Neue',Impact,sans-serif;letter-spacing:.24em;color:#1F241F;background:#DEC000;display:inline-block;padding:1px 7px 0}
 .tbc-h{font-family:'Playfair Display',Georgia,serif;font-size:16px;color:#DEC000;margin-top:6px}.tbc-t{font-size:12px;line-height:1.5;color:#F4F3EE;margin-top:2px}
@@ -257,6 +262,15 @@ html,body{margin:0;background:#3A413A}
 .partner{position:absolute;left:96px;right:96px;top:700px;border-top:1px solid #D8C012;padding-top:18px}
 .pcols{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:center;font-size:14px;line-height:1.55}
 .pj{font:400 18px 'Bebas Neue',Impact,sans-serif;letter-spacing:.3em;text-indent:.3em;color:#DEC000}.pn2{font-family:'Playfair Display',Georgia,serif;font-size:20px}.pt{color:#B4BAB4;font-size:12.5px}
+
+mark.need{background:#FF5FA8;color:#1A1A1A;padding:0 3px;border-radius:2px;font-style:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.conf{background:#7FD3FF;color:#1A1A1A;padding:0 3px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rv-banner{position:absolute;left:0;right:0;top:0;z-index:5;background:#1A1A1A;color:#fff;text-align:center;font:600 11px Poppins,Arial,sans-serif;letter-spacing:.06em;padding:4px 0}
+.rv-banner mark{font-weight:700}
+.mock{border:1px solid rgba(216,192,18,.7);background:rgba(40,46,40,.35);padding:12px 14px;margin:10px 0}
+.mock .mp{margin:0 0 6px;font-size:13px;line-height:1.6}.mstats{font-size:13px;line-height:1.9}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:16px}.q{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:15px;line-height:1.5}
+.qa{font-family:Poppins,Arial,sans-serif;font-style:normal;font-size:12px;color:#B4BAB4;margin-top:6px}
 /* cover */
 .cover .host{position:absolute;top:56px}.cover .host.l{left:56px;height:62px}.cover .host.r{right:56px;top:62px;height:50px}
 .cover .kicker,.back .kicker{position:absolute;left:0;right:0;top:150px;text-align:center;font:400 22px 'Bebas Neue',Impact,sans-serif;letter-spacing:.34em;text-indent:.34em}
@@ -280,15 +294,20 @@ html,body{margin:0;background:#3A413A}
 pages[0] = pages[0].replace('<div class="date">Friday &nbsp;|&nbsp; March 12, 2027</div>\n  <div class="venue">Miami Beach Golf Club</div>',
   '<div class="datebar"><span class="gold">Friday &nbsp;|&nbsp; March 12, 2027</span> &nbsp;&nbsp;•&nbsp;&nbsp; Miami Beach Golf Club</div>');
 
+if (REVIEW) {
+  const banner = `<div class="rv-banner">REVIEW DRAFT &nbsp;&middot;&nbsp; <mark class="need">Pink</mark> = information needed &nbsp;&middot;&nbsp; <mark class="conf">Blue</mark> = please confirm</div>`;
+  for (let i = 0; i < pages.length; i++) pages[i] = pages[i].replace(/^<div class="page([^"]*)">/, (m) => m + banner);
+}
 const html = `<!doctype html><html><head><meta charset="utf-8"><title>Golf &amp; Games Classic: Sponsorship Opportunities</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Bebas+Neue&family=Poppins:wght@400;600;700&display=swap">
 <style>${css}</style></head><body>${pages.join('\n')}</body></html>`;
-fs.writeFileSync(path.join(__dirname, 'booklet.html'), html);
+const HTMLF = path.join(__dirname, REVIEW ? 'booklet-review.html' : 'booklet.html');
+fs.writeFileSync(HTMLF, html);
 
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 816, height: 1056 }, deviceScaleFactor: 2 });
-  await p.goto('file://' + path.join(__dirname, 'booklet.html'));
+  await p.goto('file://' + HTMLF);
   await p.evaluate(() => document.fonts.ready);
   await p.evaluate(() => document.querySelectorAll('.page').forEach((pg, i) => { const n = pg.querySelector('.pn'); if (n) n.textContent = i + 1; }));
   await p.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth));
@@ -307,10 +326,11 @@ fs.writeFileSync(path.join(__dirname, 'booklet.html'), html);
     return out;
   });
   if (problems.length) console.log('LAYOUT WARNINGS:\n' + problems.join('\n'));
-  fs.mkdirSync(path.join(OUT, 'pages'), { recursive: true });
+  const PDIR = REVIEW ? 'review/pages' : 'pages';
+  fs.mkdirSync(path.join(OUT, PDIR), { recursive: true });
   const n = await p.locator('.page').count();
-  for (let i = 0; i < n; i++) await p.locator('.page').nth(i).screenshot({ path: path.join(OUT, 'pages', `page-${i + 1}.png`) });
-  await p.pdf({ path: path.join(OUT, 'sponsorship-opportunities.pdf'), width: '8.5in', height: '11in', printBackground: true });
+  for (let i = 0; i < n; i++) await p.locator('.page').nth(i).screenshot({ path: path.join(OUT, PDIR, `page-${i + 1}.png`) });
+  await p.pdf({ path: path.join(OUT, REVIEW ? 'review/sponsorship-opportunities-REVIEW.pdf' : 'sponsorship-opportunities.pdf'), width: '8.5in', height: '11in', printBackground: true });
   await b.close();
   console.log('pages:', n);
 })();
