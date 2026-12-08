@@ -8,11 +8,14 @@ const OUT = path.resolve(__dirname, '..');
 const A = '../assets/';
 
 const REVIEW = process.env.REVIEW === '1';
+// Testimonials are AI-drafted: they appear in the clean copy only once Jason Morjain and Daniel Halberstein approve the wording.
+const QUOTES_APPROVED = false;
+const SHOW_QUOTES = REVIEW || QUOTES_APPROVED;
 // Review copy for Roxana: pink = information needed (sample text shown), blue = please confirm.
 const need = (t) => REVIEW ? `<mark class="need">${t}</mark>` : t;
 const conf = (t) => REVIEW ? `<mark class="conf">${t}</mark>` : t;
 const money = (n) => '$' + Number(n).toLocaleString('en-US');
-const regMoney = (r) => (/Mahjong.*Individual/.test(r.name) ? conf(money(r.price)) : money(r.price));
+const regMoney = (r) => money(r.price);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const nb = (s) => esc(s).replace(/Golf &amp; Games Classic/g, '<span class="nowrap">Golf&nbsp;&amp;&nbsp;Games&nbsp;Classic</span>');
 const byName = (list, n) => { const x = list.find((s) => s.name === n); if (!x) throw new Error('missing ' + n); return x; };
@@ -76,7 +79,7 @@ const minP = Math.min(...allLevels.map((x) => x.price)), maxP = Math.max(...allL
 pages.push(`<div class="page about">${running()}${section('About the Classic')}
   <img class="aphoto" src="${A}event-photo-faded.png" alt="">
   <div class="copy c1">
-    <p>The <span class="nowrap">Golf&nbsp;&amp;&nbsp;Games&nbsp;Classic</span> is ${conf('the Michael-Ann Russell JCC&rsquo;s annual golf tournament')}. This year, MARJCC and MBJCC (The Galbut Family Miami Beach JCC on the Simkins Family Campus) come together for <b>two JCCs, one tournament and one friendly rivalry</b>.</p>
+    <p><b>Two JCCs, one tournament and one friendly rivalry.</b> The <span class="nowrap">Golf&nbsp;&amp;&nbsp;Games&nbsp;Classic</span> is a joint celebration hosted by the Michael-Ann Russell JCC and The Galbut Family Miami Beach JCC at the Miami Beach Golf Club. It unites both communities on the course and at the game tables, all in support of the programs that make each of our JCCs thrive.</p>
     <p>On Friday, March 12, 2027, Team MARJCC takes on Team MBJCC at the Miami Beach Golf Club. Golfers compete on the course: <i>may the best team win!</i> At the mahjong tables, <i>everyone plays together.</i></p>
   </div>
   <div class="h2">Why Sponsor?</div>
@@ -101,14 +104,18 @@ pages.push(`<div class="page glance">${running()}${section('At a Glance')}
   <div class="two">
     <div><div class="h3">Audience</div>
       <ul class="why"><li>Members, families and friends of MARJCC (North Miami Beach) and MBJCC (Miami Beach)</li>
-      <li>Golfers from both communities playing as two teams</li><li>Mahjong players gathering at one shared event</li></ul>
-      ${tbc('Audience numbers', 'Expected golfers and mahjong players, and past-year attendance.', `<div class="mstats"><div><b>${need('[XXX]')}</b> golfers expected</div><div><b>${need('[XXX]')}</b> mahjong players expected</div><div>Last year: <b>${need('[XXX]')}</b> players and <b>${need('[XX]')}</b> sponsors</div></div>`)}</div>
+      <li>Golfers from both communities playing as two teams</li><li>Mahjong players gathering at one shared event</li></ul></div>
     <div><div class="h3">Your Impact</div>
-      ${tbc('What sponsorship supports', 'Which MARJCC and MBJCC programs the funds raised will support, and any fundraising goal.', `<p class="mp">Proceeds from the Classic support ${need('[programs at MARJCC and MBJCC, e.g. scholarships, camp, senior services, youth sports]')}.</p><p class="mp">This year&rsquo;s goal: <b>${need('$[XXX,XXX]')}</b></p>`)}
-      ${tbc('Past tournaments', 'Highlights from past Golf &amp; Games Classics: years running, players, funds raised.', `<p class="mp">Since ${need('[year]')}, the Classic has welcomed ${need('[XXX]')} players and raised ${need('$[XXX,XXX]')} for ${need('[cause]')}.</p>`)}</div>
+      <div class="ibox"><p class="mp">Proceeds from the event will benefit the Security Operating Expenses at the MARJCC &amp; the MBJCC, ensuring the safety and security of both of our communities.</p>
+        <p class="mp goal">Goal: <b>$100,000</b></p></div>
+      <div class="ibox"><div class="mstats"><div><b>120</b> golfers expected</div><div><b>80</b> mahjong players expected</div></div>
+        <p class="mp" style="margin-top:8px">Over the years, we have welcomed thousands of participants and raised support for multiple causes such as Parkinson&rsquo;s, scholarships for special needs camps, and security.</p></div></div>
   </div>
-  <div class="h3 center">Sponsor Testimonials</div>
-  ${tbc('Quotes from past sponsors', 'Two or three short quotes from past Golf &amp; Games Classic sponsors, with their names and companies.', `<div class="quotes"><div class="q">&ldquo;${need('[Short quote from a past sponsor about why they support the Golf &amp; Games Classic.]')}&rdquo;<div class="qa">&mdash; ${need('[Name], [Company]')}</div></div><div class="q">&ldquo;${need('[Second quote from a past sponsor or player.]')}&rdquo;<div class="qa">&mdash; ${need('[Name], [Company]')}</div></div></div>`)}
+  ${SHOW_QUOTES ? `<div class="h3 center">Sponsor Testimonials</div>
+  <div class="mock quotes-wrap">${REVIEW ? `<div class="qnote">${need('DRAFT QUOTES: each needs approval from the person named before this goes to sponsors')}</div>` : ''}<div class="quotes">
+    <div class="q">&ldquo;${need('Supporting the Golf &amp; Games Classic is an easy decision for us. It brings two communities together for a great day, and every dollar helps keep both of our JCCs safe.')}&rdquo;<div class="qa">&mdash; Jason Morjain, Dragonfly Investments</div></div>
+    <div class="q">&ldquo;${need('Few events give a sponsor this kind of visibility in front of people who truly care about their community. We are proud to stand with MARJCC and MBJCC.')}&rdquo;<div class="qa">&mdash; Daniel Halberstein, PPM Capital LLC</div></div>
+  </div></div>` : `<div class="closer">Two communities.<br><span class="gold">One unforgettable day!</span></div>`}
 </div>`);
 
 // 4. All levels at a glance
@@ -239,8 +246,11 @@ html,body{margin:0;background:#3A413A}
 .stat .n{font-family:'Playfair Display',Georgia,serif;font-size:54px;color:#DEC000;line-height:1}.stat .l{font:400 20px 'Bebas Neue',Impact,sans-serif;letter-spacing:.2em;text-indent:.2em;margin-top:4px}
 .stat .d{font-size:11px;color:#B4BAB4;margin-top:4px}
 .glance .two{position:absolute;left:60px;right:60px;top:330px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
-.glance > .h3.center{position:absolute;left:0;right:0;top:660px}
-.glance > .tbc,.glance > .mock{position:absolute;left:100px;right:100px;top:706px}
+.glance > .h3.center{position:absolute;left:0;right:0;top:736px}
+.ibox{border:1px solid rgba(216,192,18,.7);background:rgba(40,46,40,.35);padding:12px 14px;margin:10px 0}.ibox .mp{margin:0 0 6px;font-size:13px;line-height:1.6}.ibox .mstats{font-size:13px;line-height:1.8}.goal{font-size:15px!important}.goal b{font:400 26px 'Bebas Neue',Impact,sans-serif;color:#DEC000;letter-spacing:.04em}
+.qnote{font-size:11.5px;margin-bottom:10px;text-align:center}
+.glance > .tbc,.glance > .mock{position:absolute;left:80px;right:80px;top:782px}
+.glance .closer{position:absolute;left:0;right:0;top:780px;text-align:center;font-family:'Playfair Display',Georgia,serif;font-size:36px;line-height:1.2}
 .tbc{border:1.5px dashed #DEC000;background:rgba(222,192,0,.07);padding:10px 14px;margin:10px 0}
 .tbc-l{font:400 11px 'Bebas Neue',Impact,sans-serif;letter-spacing:.24em;color:#1F241F;background:#DEC000;display:inline-block;padding:1px 7px 0}
 .tbc-h{font-family:'Playfair Display',Georgia,serif;font-size:16px;color:#DEC000;margin-top:6px}.tbc-t{font-size:12px;line-height:1.5;color:#F4F3EE;margin-top:2px}
