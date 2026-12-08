@@ -157,15 +157,20 @@ pages.push(`<div class="page form">${running()}${section('Sponsor Commitment For
     <div class="fl wide"><span>Address</span></div>
     <div class="fl wide"><span>Name as it should appear on signage and materials</span></div>
   </div>
-  <div class="h3" style="margin:18px 60px 8px">Sponsorship level</div>
+  <div class="h3" style="margin:20px 60px 6px;font-size:21px">Sponsorship level</div>
   <div class="cks">${allLevels.map(chk).join('')}</div>
-  <div class="fgrid" style="margin-top:14px">
+  <div class="fgrid" style="margin-top:8px">
     <div class="fl"><span>Golf player names (foursome)</span></div><div class="fl"><span>Mahjong player names (table)</span></div>
   </div>
   <div class="pay">
-    <div class="h3">Payment</div>
-    <div class="ck inline"><span class="box"></span><span class="cn">Credit card</span></div><div class="ck inline"><span class="box"></span><span class="cn">Check</span></div><div class="ck inline"><span class="box"></span><span class="cn">Online</span></div>
-    ${tbc('Payment details', 'Who checks are payable to (MARJCC or MBJCC), the online payment link, and the deadline for sponsor logos.', `<p class="mp">Checks payable to: ${need('[MARJCC or MBJCC]')} &nbsp;•&nbsp; Pay online: ${need('[payment link]')}</p><p class="mp">Please send your logo (vector or high-resolution) to ${need('[email]')} by ${need('[logo deadline]')}.</p>`)}
+    <div class="h3" style="font-size:21px;margin-bottom:4px">Payment</div>
+    <div class="ck inline"><span class="box"></span><span class="cn">Online</span></div><div class="ck inline"><span class="box"></span><span class="cn">Check</span></div>
+    <div class="paygrid">
+      <div class="pcell"><div class="pl">Pay online</div><div class="pv">JCCAventura.givingfuel.com/golf-and-games-classic</div></div>
+      <div class="pcell"><div class="pl">Make checks payable to either</div>
+        <div class="chk2"><div><b>Michael-Ann Russell JCC</b><br>18900 NE 25th Avenue<br>North Miami Beach, FL 33180<br>Attn: Roxana Markus</div><div class="or">or</div><div><b>The Galbut Family Miami Beach JCC</b><br>4221 Pine Tree Dr<br>Miami Beach, FL 33140<br>Attn: Karen Sepsenwol</div></div></div>
+      <div class="pcell"><div class="pl">Logos</div><div class="pv2">Please send your logo (vector or high-resolution) to the MARJCC Marketing team by ${REVIEW ? need('[deadline to be set by the MARJCC Marketing team]') : 'the deadline the MARJCC Marketing team will share with you'}.</div></div>
+    </div>
   </div></div>`);
 
 // Back cover
@@ -178,8 +183,8 @@ pages.push(`<div class="page back">
   <div class="partner">
     <div class="h3 center" style="margin-bottom:14px">Let&rsquo;s Partner</div>
     <div class="pcols">
-      <div><div class="pj">MARJCC</div><div class="pn2">Roxana Markus</div><div class="pt">${conf('Chief Development Officer')}</div><div>RoxanaM@marjcc.org</div><div>${conf('305-932-4200 x189')}</div></div>
-      <div><div class="pj">MBJCC</div><div class="pn2">Karen Sepsenwol</div>${REVIEW ? `<div class="pt">${need('[Title]')}</div>` : ''}<div>karen@mbjcc.org</div>${REVIEW ? `<div>${need('[Phone]')}</div>` : ''}</div>
+      <div><div class="pj">MARJCC</div><div class="pn2">Roxana Markus</div><div class="pt">Chief Development Officer</div><div>RoxanaM@marjcc.org</div><div>305-932-4200 x189</div></div>
+      <div><div class="pj">MBJCC</div><div class="pn2">Karen Sepsenwol</div><div class="pt">Development Director</div><div>karen@mbjcc.org</div><div>305-534-3206 x214</div></div>
     </div>
   </div>
   <img class="gmjf" src="${A}gmjf-logo-white.png" alt="Greater Miami Jewish Federation">
@@ -260,15 +265,22 @@ html,body{margin:0;background:#3A413A}
 .ov .on{font-family:'Playfair Display',Georgia,serif;font-size:14px}.ov .oq{font:400 12px 'Bebas Neue',Impact,sans-serif;letter-spacing:.1em;color:#B4BAB4;white-space:nowrap;text-align:right;padding-right:8px}
 .ov .op{font:400 19px 'Bebas Neue',Impact,sans-serif;color:#DEC000;text-align:right;white-space:nowrap}
 .ovnote{font-size:12px;color:#B4BAB4;margin-top:18px;line-height:1.5}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px 26px;margin:150px 60px 0}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;margin:140px 60px 0}
 .page.form .fgrid:first-of-type{margin-top:150px}
-.fl{border-bottom:1px solid rgba(244,243,238,.6);height:40px;position:relative}.fl.wide{grid-column:1/-1}
+.fl{border-bottom:1px solid rgba(244,243,238,.6);height:30px;position:relative}.fl.wide{grid-column:1/-1}
 .fl span{position:absolute;left:0;bottom:-15px;font:400 11.5px 'Bebas Neue',Impact,sans-serif;letter-spacing:.16em;color:#B4BAB4}
-.cks{display:grid;grid-template-columns:1fr 1fr;gap:3px 30px;margin:0 60px}
-.ck{display:flex;align-items:center;gap:8px;font-size:11.6px;line-height:1.35}.ck .box{width:11px;height:11px;border:1.2px solid #DEC000;flex:none}
+.cks{display:grid;grid-template-columns:1fr 1fr;gap:1px 30px;margin:0 60px}
+.ck{display:flex;align-items:center;gap:8px;font-size:11px;line-height:1.3}.ck .box{width:11px;height:11px;border:1.2px solid #DEC000;flex:none}
 .ck .cn{flex:1}.ck .cp{font:400 15px 'Bebas Neue',Impact,sans-serif;color:#DEC000}
 .ck.inline{display:inline-flex;margin-right:26px;font-size:13px}
-.pay{margin:22px 60px 0}
+.pay{margin:16px 60px 0}
+.paygrid{margin-top:10px;border-top:1px solid #D8C012}
+.pcell{padding:6px 0;border-bottom:1px solid rgba(244,243,238,.25)}
+.pl{font:400 12.5px 'Bebas Neue',Impact,sans-serif;letter-spacing:.18em;color:#DEC000;margin-bottom:3px}
+.pv{font-family:'Playfair Display',Georgia,serif;font-size:15px}.pv2{font-size:11.6px;line-height:1.5}
+.chk2{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;font-size:11.4px;line-height:1.45;align-items:center}
+.chk2 b{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:13.5px}
+.or{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:#B4BAB4;font-size:14px}
 .partner{position:absolute;left:96px;right:96px;top:700px;border-top:1px solid #D8C012;padding-top:18px}
 .pcols{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:center;font-size:14px;line-height:1.55}
 .pj{font:400 18px 'Bebas Neue',Impact,sans-serif;letter-spacing:.3em;text-indent:.3em;color:#DEC000}.pn2{font-family:'Playfair Display',Georgia,serif;font-size:20px}.pt{color:#B4BAB4;font-size:12.5px}
