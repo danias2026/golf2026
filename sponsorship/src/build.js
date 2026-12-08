@@ -9,7 +9,7 @@ const A = '../assets/';
 
 const REVIEW = process.env.REVIEW === '1';
 // Testimonials are AI-drafted: they appear in the clean copy only once Jason Morjain and Daniel Halberstein approve the wording.
-const QUOTES_APPROVED = false;
+const QUOTES_APPROVED = true; // approved by Dania on 2026-12-08
 const SHOW_QUOTES = REVIEW || QUOTES_APPROVED;
 // Review copy for Roxana: pink = information needed (sample text shown), blue = please confirm.
 const need = (t) => REVIEW ? `<mark class="need">${t}</mark>` : t;
@@ -112,9 +112,9 @@ pages.push(`<div class="page glance">${running()}${section('At a Glance')}
         <p class="mp" style="margin-top:8px">Over the years, we have welcomed thousands of participants and raised support for multiple causes such as Parkinson&rsquo;s, scholarships for special needs camps, and security.</p></div></div>
   </div>
   ${SHOW_QUOTES ? `<div class="h3 center">Sponsor Testimonials</div>
-  <div class="mock quotes-wrap">${REVIEW ? `<div class="qnote">${need('DRAFT QUOTES: each needs approval from the person named before this goes to sponsors')}</div>` : ''}<div class="quotes">
-    <div class="q">&ldquo;${need('Supporting the Golf &amp; Games Classic is an easy decision for us. It brings two communities together for a great day, and every dollar helps keep both of our JCCs safe.')}&rdquo;<div class="qa">&mdash; Jason Morjain, Dragonfly Investments</div></div>
-    <div class="q">&ldquo;${need('Few events give a sponsor this kind of visibility in front of people who truly care about their community. We are proud to stand with MARJCC and MBJCC.')}&rdquo;<div class="qa">&mdash; Daniel Halberstein, PPM Capital LLC</div></div>
+  <div class="mock quotes-wrap">${REVIEW && !QUOTES_APPROVED ? `<div class="qnote">${need('DRAFT QUOTES: each needs approval from the person named before this goes to sponsors')}</div>` : ''}<div class="quotes">
+    <div class="q">&ldquo;${QUOTES_APPROVED ? '' : ''}${(QUOTES_APPROVED ? (t)=>t : need)('Supporting the Golf &amp; Games Classic is an easy decision for us. It brings two communities together for a great day, and every dollar helps keep both of our JCCs safe.')}&rdquo;<div class="qa">&mdash; Jason Morjain, Dragonfly Investments</div></div>
+    <div class="q">&ldquo;${(QUOTES_APPROVED ? (t)=>t : need)('Few events give a sponsor this kind of visibility in front of people who truly care about their community. We are proud to stand with MARJCC and MBJCC.')}&rdquo;<div class="qa">&mdash; Daniel Halberstein, PPM Capital LLC</div></div>
   </div></div>` : `<div class="closer">Two communities.<br><span class="gold">One unforgettable day!</span></div>`}
 </div>`);
 
