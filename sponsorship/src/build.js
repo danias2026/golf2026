@@ -169,7 +169,7 @@ pages.push(`<div class="page form">${running()}${section('Sponsor Commitment For
       <div class="pcell"><div class="pl">Pay online</div><div class="pv">JCCAventura.givingfuel.com/golf-and-games-classic</div></div>
       <div class="pcell"><div class="pl">Make checks payable to either</div>
         <div class="chk2"><div><b>Michael-Ann Russell JCC</b><br>18900 NE 25th Avenue<br>North Miami Beach, FL 33180<br>Attn: Roxana Markus</div><div class="or">or</div><div><b>The Galbut Family Miami Beach JCC</b><br>4221 Pine Tree Dr<br>Miami Beach, FL 33140<br>Attn: Karen Sepsenwol</div></div></div>
-      <div class="pcell"><div class="pl">Logos</div><div class="pv2">Please send your logo (vector or high-resolution) to the MARJCC Marketing team by ${REVIEW ? need('[deadline to be set by the MARJCC Marketing team]') : 'the deadline the MARJCC Marketing team will share with you'}.</div></div>
+      <div class="pcell"><div class="pl">Logos</div><div class="pv2">Please send your logo (vector or high-resolution) to the MARJCC Marketing team by <b>February 28, 2027</b> so we have time to order the signs.</div></div>
     </div>
   </div></div>`);
 
