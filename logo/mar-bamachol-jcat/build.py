@@ -93,19 +93,37 @@ print("caps", JCAT_CAP, BAM_CAP)
 GAP_RATIO = 33 / (BAM_CAP[1] - BAM_CAP[0])   # space around "|" in original 2
 STEM_RATIO = 16 / (BAM_CAP[1] - BAM_CAP[0])  # B stem width / cap height
 
-# ---------- the "&" (stand-in, see README) ----------
-font = TTFont(os.path.join(HERE, "..", "wordmark", "src", "BebasNeue-Regular.ttf"))
-gs = font.getGlyphSet()
-amp_name = font.getBestCmap()[ord("&")]
-pen = SVGPathPen(gs)
-gs[amp_name].draw(pen)
-bp = BoundsPen(gs)
-gs[amp_name].draw(bp)
-amp_bounds = bp.bounds  # font units, y up
-cap_units = font["OS/2"].sCapHeight
+# ---------- the "&" (stand-ins, see README) ----------
+from fontTools.pens.transformPen import TransformPen
+WORDMARK = os.path.join(HERE, "..", "wordmark", "src")
+FONTS = "/usr/share/fonts"
+# name: (font file, horizontal squeeze, extra stroke as a share of the letters' stem)
+AMPS = {
+    "bebas":        (os.path.join(WORDMARK, "BebasNeue-Regular.ttf"), 1.00, 0.35),
+    "heavy":        (f"{FONTS}/opentype/inter/InterDisplay-Black.otf", 0.62, 0.12),
+    "heavy-italic": (f"{FONTS}/opentype/inter/InterDisplay-BlackItalic.otf", 0.66, 0.12),
+    "classic":      (f"{FONTS}/truetype/liberation/LiberationSans-Bold.ttf", 0.66, 0.30),
+}
 
 
-def build(sep, mar_scale=0.62, name=None):
+def amp_glyph(key, CAP, stem):
+    """Return (svg path in output units with origin at top-left, width, stroke)."""
+    path, sx, thick = AMPS[key]
+    font = TTFont(path)
+    gs = font.getGlyphSet()
+    g = gs[font.getBestCmap()[ord("&")]]
+    bp = BoundsPen(gs)
+    g.draw(bp)
+    x0, y0, x1, y1 = bp.bounds
+    sw = stem * thick
+    k = (CAP - sw) / (y1 - y0)
+    pen = SVGPathPen(gs)
+    # bake scale/flip into the coordinates so the stroke stays even
+    g.draw(TransformPen(pen, (k * sx, 0, 0, -k, -x0 * k * sx + sw / 2, y1 * k + sw / 2)))
+    return pen.getCommands(), (x1 - x0) * k * sx + sw, sw
+
+
+def build(sep, mar_scale=0.62, amp="heavy"):
     CAP = 100.0  # bottom-row cap height in output units
     sb = CAP / (BAM_CAP[1] - BAM_CAP[0])
     sj = CAP / (JCAT_CAP[1] - JCAT_CAP[0])
@@ -120,7 +138,7 @@ def build(sep, mar_scale=0.62, name=None):
     elif sep == "+":
         sep_w = CAP * 0.62
     else:  # &
-        sep_w = (amp_bounds[2] - amp_bounds[0]) * (CAP / cap_units) + stem * 0.35
+        amp_d, sep_w, amp_sw = amp_glyph(amp, CAP, stem)
     row_w = bam_w + gap + sep_w + gap + jcat_w
 
     # top block: MAR is centred, the rule spans the full row
@@ -154,13 +172,9 @@ def build(sep, mar_scale=0.62, name=None):
         parts.append(f'<rect x="{cx - h:.3f}" y="{cy - stem / 2:.3f}" width="{2 * h:.3f}" height="{stem:.3f}"/>')
         parts.append(f'<rect x="{cx - stem / 2:.3f}" y="{cy - h:.3f}" width="{stem:.3f}" height="{2 * h:.3f}"/>')
     else:
-        sw = stem * 0.35  # thicken Bebas to the letters' stem weight
-        k = (CAP - sw) / (amp_bounds[3] - amp_bounds[1])
-        tx = x + sw / 2 - amp_bounds[0] * k
-        ty = row_top + CAP - sw / 2 + amp_bounds[1] * k
-        parts.append(f'<path transform="translate({tx:.3f},{ty:.3f}) scale({k:.5f},{-k:.5f})" '
-                     f'stroke="currentColor" stroke-width="{sw / k:.2f}" stroke-linejoin="miter" '
-                     f'd="{pen.getCommands()}"/>')
+        stroke = (f' stroke="currentColor" stroke-width="{amp_sw:.3f}" stroke-linejoin="miter"'
+                  if amp_sw else "")
+        parts.append(f'<path transform="translate({x:.3f},{row_top:.3f})"{stroke} d="{amp_d}"/>')
     x += sep_w + gap
     parts.append(f'<path transform="translate({x:.3f},{row_top - (JCAT_CAP[0] - jcat_bb[1]) * sj:.3f}) '
                  f'scale({sj:.5f}) translate({-jcat_bb[0]},{-jcat_bb[1]})" d="{jcat_d}"/>')
@@ -173,17 +187,28 @@ def build(sep, mar_scale=0.62, name=None):
     return svg, (row_w + 2 * m, total_h + 2 * m)
 
 
+import sys
+AMP = sys.argv[1] if len(sys.argv) > 1 else "heavy"
 variants = {
     "mar-bamachol-and-jcat": "&",
     "mar-bamachol-plus-jcat": "+",
     "mar-bamachol-bar-jcat": "|",
 }
-results = {}
-for name, sep in variants.items():
-    svg, size = build(sep)
+
+
+def write(name, svg):
     for color, suffix in (("#000", "black"), ("#fff", "white")):
-        s = svg.replace('color="#000"', f'color="{color}"')
         with open(os.path.join(OUT, f"{name}-{suffix}.svg"), "w") as f:
-            f.write(s)
-    results[name] = size
-print(results)
+            f.write(svg.replace('color="#000"', f'color="{color}"'))
+
+
+for name, sep in variants.items():
+    write(name, build(sep, amp=AMP)[0])
+
+# side-by-side ampersand options
+os.makedirs(os.path.join(OUT, "ampersand-options"), exist_ok=True)
+for key in AMPS:
+    svg = build("&", amp=key)[0]
+    with open(os.path.join(OUT, "ampersand-options", f"amp-{key}.svg"), "w") as f:
+        f.write(svg)
+print("built, & =", AMP)
