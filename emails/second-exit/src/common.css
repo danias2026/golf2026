@@ -1,0 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Overpass:wght@600;800;900&family=Archivo+Black&display=block');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1E2326;font-family:Overpass,Arial,sans-serif}
+.green{background:#0B6B3A;border-radius:22px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.green>.in{border:6px solid #fff;border-radius:14px;height:100%}
