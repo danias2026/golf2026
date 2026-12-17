@@ -188,7 +188,7 @@ def build(sep, mar_scale=0.62, amp="heavy"):
 
 
 import sys
-AMP = sys.argv[1] if len(sys.argv) > 1 else "heavy"
+AMP = sys.argv[1] if len(sys.argv) > 1 else "classic"
 variants = {
     "mar-bamachol-and-jcat": "&",
     "mar-bamachol-plus-jcat": "+",
