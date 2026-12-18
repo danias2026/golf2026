@@ -17,3 +17,10 @@ Sticky menu with a Register & Sponsor button · hero (flyer layout) with Registe
 ## Links used
 - Register and sponsor online: https://JCCAventura.givingfuel.com/golf-and-games-classic
 - Last year's page used separate igfn.us forms for registering and sponsoring; this design uses the givingfuel link for both. Swap in separate links if there are any.
+
+## Hosting on Vercel
+The folder is ready to deploy as a static site (no build step).
+1. In Vercel: Add New → Project → Import the GitHub repo `danias2026/golf2026`.
+2. Root Directory: `website/golf`. Framework Preset: Other. Leave Build Command and Output Directory empty.
+3. Deploy. `vercel.json` turns on clean URLs; `.vercelignore` leaves out the sources and previews.
+After the first deploy, update `og:image` in `src/build.js` to the full URL (for example https://your-site.vercel.app/og-image.png) so link previews show the image.
