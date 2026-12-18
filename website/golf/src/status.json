@@ -1,0 +1,6 @@
+{
+  "_note": "Mark sponsorship levels as sold out by adding their exact names to soldOut. Add sponsor logos to assets/sponsors/ and list them in sponsors (name + file).",
+  "soldOut": [],
+  "sponsors": [],
+  "committee": []
+}
