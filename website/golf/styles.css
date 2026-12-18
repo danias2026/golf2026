@@ -37,7 +37,9 @@ p{margin:0}
 .nav-links{display:flex;gap:4px;list-style:none;margin:0 auto 0 0;padding:0}
 .nav-links a{display:block;padding:8px 12px;border-radius:999px;font:500 14px var(--sans);text-decoration:none;color:var(--silver)}
 .nav-links a:hover,.nav-links a.active{color:var(--white);background:rgba(244,243,238,.08)}
-.nav-cta{min-height:40px;padding:9px 20px;font-size:14px}
+.nav-ctas{display:flex;gap:8px}.nav-cta{min-height:40px;padding:9px 20px;font-size:14px}
+.paybtns{display:flex;flex-wrap:wrap;gap:10px}
+.btn-dark{background:#2B312B;border-color:var(--white);color:var(--white)}
 
 /* hero (last year's flyer layout) */
 .hero{position:relative;width:min(var(--max),calc(100% - 2*max(16px,env(safe-area-inset-left,0px))));margin:28px auto 0;padding:56px 24px 52px;text-align:center}
@@ -179,8 +181,9 @@ address{font-style:normal;font-size:15px;line-height:1.6}address strong{font:400
   .hero{padding:44px 16px 40px}.lg-mar{height:48px}.lg-mb{height:38px}.hero-logos{margin-top:-14px}
   .facts{grid-template-columns:1fr 1fr}.two,.impact,.day,.pay,.checks,.quotes,.contacts{grid-template-columns:1fr}
   .impact .lead{text-align:center}.regs,.sps{grid-template-columns:1fr}
-  .sec{padding-top:64px}.nav-cta{display:none}
-  .mobile-cta{display:flex;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:15;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .sec{padding-top:64px}.nav-ctas{display:none}
+  .mobile-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:15}
+  .mobile-cta .btn{box-shadow:0 8px 24px rgba(0,0,0,.35)}
   .hero-cta .btn{flex:1 1 100%}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}

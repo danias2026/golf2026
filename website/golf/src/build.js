@@ -7,10 +7,10 @@ const D = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../sponsorsh
 const ST = JSON.parse(fs.readFileSync(path.join(__dirname, 'status.json'), 'utf8'));
 const SOLD = new Set(ST.soldOut || []);
 
-const GIVE = 'https://JCCAventura.givingfuel.com/golf-and-games-classic';
-const GCAL = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Golf & Games Classic: MARJCC vs. MBJCC') +
-  '&dates=20270312/20270313&location=' + encodeURIComponent('Miami Beach Golf Club') +
-  '&details=' + encodeURIComponent('Golf & Mahjong Tournament. Team MARJCC vs. Team MBJCC. ' + GIVE);
+// Two separate links. The sponsorship link is confirmed; replace REGISTER with the registration form link when there is one.
+const SPONSOR = 'https://JCCAventura.givingfuel.com/golf-and-games-classic';
+const REGISTER = 'https://JCCAventura.givingfuel.com/golf-and-games-classic';
+const GIVE = SPONSOR;
 const PDF = 'assets/golf-and-games-classic-2027-sponsorship-package.pdf';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -29,7 +29,7 @@ const sCard = (s, kind) => {
     ${tags.length ? `<p class="sp-tags">${tags.map(esc).join(' &middot; ')}</p>` : ''}
     <details${signature.includes(s.name) ? ' open' : ''}><summary>Benefits <span aria-hidden="true">(${s.benefits.length})</span></summary>
       <ul>${s.benefits.map((b) => `<li>${nb(b)}</li>`).join('')}</ul></details>
-    ${SOLD.has(s.name) ? '' : `<a class="sp-cta" href="${GIVE}" target="_blank" rel="noopener">Become a sponsor <span aria-hidden="true">&rarr;</span></a>`}
+    ${SOLD.has(s.name) ? '' : `<a class="sp-cta" href="${SPONSOR}" target="_blank" rel="noopener">Become a sponsor <span aria-hidden="true">&rarr;</span></a>`}
   </article>`;
 };
 const golf = [...D.golf].sort((a, b) => b.price - a.price);
@@ -41,7 +41,7 @@ const regCards = D.registration.map((r) => {
     <p class="reg-game">${esc(game)}</p><h4>${esc(rest.join(' · '))}</h4>
     <div class="reg-price">${money(r.price)}</div>
     <p class="reg-meta">${Number(r.players)} player${Number(r.players) === 1 ? '' : 's'}${r.includes ? ' &middot; ' + esc(r.includes) : ''}</p>
-    <a class="btn btn-sm" href="${GIVE}" target="_blank" rel="noopener">Register</a>
+    <a class="btn btn-sm" href="${REGISTER}" target="_blank" rel="noopener">Register</a>
   </article>`;
 }).join('');
 
@@ -50,7 +50,7 @@ const faq = [
   ['Who is playing?', 'Team MARJCC vs. Team MBJCC. Golfers compete on the course (may the best team win!) and mahjong players gather at the game tables (everyone plays together!).'],
   ['Where do the proceeds go?', 'Proceeds benefit the Security Operating Expenses at the MARJCC &amp; the MBJCC, ensuring the safety and security of both of our communities. Our goal is $100,000.'],
   ['What does a golf foursome include?', 'Registration for 4 golfers and a golf cart sign with your name or logo.'],
-  ['How do I pay?', `Online at <a href="${GIVE}" target="_blank" rel="noopener">JCCAventura.givingfuel.com/golf-and-games-classic</a>, or by check to the Michael-Ann Russell JCC or The Galbut Family Miami Beach JCC (mailing addresses below).`],
+  ['How do I pay?', `Online, using the <a href="${REGISTER}" target="_blank" rel="noopener">Register</a> or <a href="${SPONSOR}" target="_blank" rel="noopener">Become a Sponsor</a> buttons, or by check to the Michael-Ann Russell JCC or The Galbut Family Miami Beach JCC (mailing addresses below).`],
   ['When are sponsor logos due?', 'Please send your logo (vector or high-resolution) to the MARJCC Marketing team by February 28, 2027 so we have time to order the signs.'],
 ];
 
@@ -79,7 +79,7 @@ const html = `<!doctype html>
       <li><a href="#about">About</a></li><li><a href="#impact">Impact</a></li><li><a href="#the-day">The Day</a></li><li><a href="#register">Register</a></li>
       <li><a href="#sponsor">Sponsor</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="btn btn-gold nav-cta" href="${GIVE}" target="_blank" rel="noopener">Register &amp; Sponsor</a>
+    <div class="nav-ctas"><a class="btn btn-gold nav-cta" href="${REGISTER}" target="_blank" rel="noopener">Register</a><a class="btn nav-cta" href="${SPONSOR}" target="_blank" rel="noopener">Sponsor</a></div>
   </div>
 </nav>
 
@@ -96,9 +96,9 @@ const html = `<!doctype html>
   <p class="caps date">Friday <span aria-hidden="true">|</span> March 12, 2027</p>
   <p class="caps venue">Miami Beach Golf Club</p>
   <div class="hero-cta">
-    <a class="btn btn-gold" href="${GIVE}" target="_blank" rel="noopener">Register &amp; Sponsor</a>
-    <a class="btn" href="assets/golf-games-classic-2027.ics" download>Add to calendar</a>
-    <a class="btn btn-ghost" href="${esc(GCAL)}" target="_blank" rel="noopener">Google Calendar</a>
+    <a class="btn btn-gold" href="${REGISTER}" target="_blank" rel="noopener">Register</a>
+    <a class="btn" href="${SPONSOR}" target="_blank" rel="noopener">Become a Sponsor</a>
+    <a class="btn btn-ghost" href="assets/golf-games-classic-2027.ics" download>Add to calendar</a>
   </div>
 </header>
 
@@ -173,7 +173,7 @@ const html = `<!doctype html>
   </div>
   <div class="sps">${sponsorCards}</div>
   <p class="note">Sponsor logos are due to the MARJCC Marketing team by <strong>February 28, 2027</strong> so we have time to order the signs.</p>
-  <div class="center"><a class="btn btn-gold" href="${GIVE}" target="_blank" rel="noopener">Become a sponsor</a></div>
+  <div class="center"><a class="btn btn-gold" href="${SPONSOR}" target="_blank" rel="noopener">Become a sponsor</a></div>
 </section>
 
 <!-- OUR SPONSORS -->
@@ -181,7 +181,7 @@ const html = `<!doctype html>
   <p class="caps eyebrow">Thank you</p>
   <h2 id="ours-h">Our Sponsors</h2>
   <div class="wall">${(ST.sponsors || []).map((x) => `<div class="tile"><img src="assets/sponsors/${esc(x.file)}" alt="${esc(x.name)}"></div>`).join('')}
-    ${Array.from({ length: Math.max(0, 4 - (ST.sponsors || []).length) }, () => `<a class="tile empty" href="${GIVE}" target="_blank" rel="noopener"><span>Your logo here</span><small>Become a sponsor</small></a>`).join('')}</div>
+    ${Array.from({ length: Math.max(0, 4 - (ST.sponsors || []).length) }, () => `<a class="tile empty" href="${SPONSOR}" target="_blank" rel="noopener"><span>Your logo here</span><small>Become a sponsor</small></a>`).join('')}</div>
 </section>
 
 <!-- TESTIMONIALS -->
@@ -199,7 +199,7 @@ const html = `<!doctype html>
   <p class="caps eyebrow">Payment</p>
   <h2 id="pay-h">How to Pay</h2>
   <div class="pay">
-    <div class="paycard"><p class="caps gold">Online</p><p>Register or sponsor securely online.</p><a class="btn btn-gold btn-sm" href="${GIVE}" target="_blank" rel="noopener">Pay online</a></div>
+    <div class="paycard"><p class="caps gold">Online</p><p>Register to play or become a sponsor securely online.</p><div class="paybtns"><a class="btn btn-gold btn-sm" href="${REGISTER}" target="_blank" rel="noopener">Register</a><a class="btn btn-sm" href="${SPONSOR}" target="_blank" rel="noopener">Become a Sponsor</a></div></div>
     <div class="paycard"><p class="caps gold">By check</p><p>Make checks payable to either:</p>
       <div class="checks">
         <address><strong>Michael-Ann Russell JCC</strong><br>18900 NE 25th Avenue<br>North Miami Beach, FL 33180<br>Attn: Roxana Markus</address>
@@ -235,7 +235,7 @@ const html = `<!doctype html>
   <img src="assets/gmjf-logo-white.png" alt="Greater Miami Jewish Federation" class="gmjf">
 </footer>
 
-<a class="mobile-cta btn btn-gold" href="${GIVE}" target="_blank" rel="noopener">Register &amp; Sponsor</a>
+<div class="mobile-cta"><a class="btn btn-gold" href="${REGISTER}" target="_blank" rel="noopener">Register</a><a class="btn btn-dark" href="${SPONSOR}" target="_blank" rel="noopener">Sponsor</a></div>
 <script src="main.js"></script>
 </body>
 </html>
